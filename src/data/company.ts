@@ -18,13 +18,13 @@ export const COMPANY = {
   whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "",
   website: "https://www.addsofttech.com",
   headquarters:
-    "Plot No: 647/2219, At: Nuapatna, Telengapentha, Cuttack - 754001, Odisha, India",
+    "Plot No. 647/2219, At: Nuapatna, Telengapentha, Cuttack - 754001, Odisha, India",
   vision:
     "To be a premier end-to-end application and product development company delivering the highest standards of IT solutions, enterprise infrastructure solutions, and manufacturing solutions—driving continuous innovation in both organizational growth and operational excellence.",
   mission:
     "To create interactive, value-driven solutions that address distinct business challenges by blending creativity with advanced technology—combining strategic thinking with people, processes, and engineering to maximize productivity and long-term value.",
   aboutSummary:
-    "Established in 2005 and headquartered in Cuttack, Odisha, ADDsoft Technologies Limited unites software engineering, IT infrastructure services, and full-scale in-house hardware manufacturing. We design, fabricate, and deploy self-service kiosks, commercial LED video walls, digital signage ecosystems, and enterprise software platforms across India.",
+    "Established in 2005 and headquartered in Cuttack, Odisha, ADDsoft Technologies Limited unites software engineering, IT infrastructure services, end-user computing, and full-scale in-house hardware manufacturing. We design, fabricate, and deploy self-service kiosks, commercial LED video walls, digital signage ecosystems, vending machines, and enterprise software platforms across India.",
   procurementChannels: [
     {
       name: "Indian Railways",
@@ -32,7 +32,7 @@ export const COMPANY = {
     },
     {
       name: "GeM",
-      detail: "Government e-Marketplace — verified institutional procurement channel",
+      detail: "Government e-Marketplace — institutional procurement channel",
     },
     {
       name: "IREPS",
@@ -49,7 +49,7 @@ export const SOCIAL_LINKS: SocialLink[] = [
 ];
 
 /**
- * Genuine verified client logos sourced directly from https://www.addsofttech.com/clients.html
+ * Genuine client logos sourced directly from https://www.addsofttech.com/clients.html
  */
 export const CLIENT_LOGOS: ClientLogo[] = [
   { name: "Tata Steel", src: "/assets/clients/tatasteel.jpg", sector: "Manufacturing" },
@@ -78,26 +78,49 @@ export const CLIENT_LOGOS: ClientLogo[] = [
   { name: "Alembic", src: "/assets/clients/alembic.jpg", sector: "Pharmaceuticals" },
 ];
 
+/**
+ * Verified company heritage facts — no invented counts, no unverified active ISO claims.
+ */
 export const HERITAGE_FACTS = [
-  { label: "Established", value: "2005", detail: "Cuttack, Odisha — registered public limited company" },
-  { label: "Regional Presence", value: "10 Cities", detail: "Headquarters plus nine branch offices across India" },
-  { label: "Certified Standards", value: "4 ISO", detail: "Quality, environment, IT service & information security" },
-  { label: "Core Discipline", value: "End-to-End", detail: "In-house steel fabrication, software & deployment" },
+  {
+    label: "Established",
+    value: "2005",
+    detail: "Registered public limited company headquartered in Cuttack, Odisha",
+  },
+  {
+    label: "Office Network",
+    value: "10 Cities",
+    detail: "Corporate headquarters plus nine branch offices published on addsofttech.com",
+  },
+  {
+    label: "Core Services",
+    value: "11 Lines",
+    detail: "Infrastructure, software, kiosks, displays, vending, hosting, manufacturing & IoT",
+  },
+  {
+    label: "Core Discipline",
+    value: "End-to-End",
+    detail: "In-house steel fabrication, powder coating, software engineering & support",
+  },
 ];
 
+/**
+ * Verified active offices listed on https://www.addsofttech.com/contact-us.html
+ * (excluding commented-out entries).
+ */
 export const OFFICES: OfficeLocation[] = [
   {
     city: "Cuttack",
     label: "Corporate & Registered Office",
     address:
-      "Plot No: 647/2219, At: Nuapatna, Telengapentha, Cuttack - 754001, Odisha, India",
+      "Plot No. 647/2219, At: Nuapatna, Telengapentha, Cuttack - 754001, Odisha, India",
     isHeadquarters: true,
   },
   {
     city: "Mumbai",
     label: "Regional Office",
     address:
-      "Office No. 304, Omega Business Park, 3rd Floor, Road No-33, Wagle Industrial Estate, MIDC, Thane (West), Maharashtra - 400604",
+      "Office No. 304, Omega Business Park, 3rd Floor, Road No. 33, Wagle Industrial Estate, MIDC, Thane (West), Maharashtra - 400604",
   },
   {
     city: "New Delhi",
@@ -109,7 +132,7 @@ export const OFFICES: OfficeLocation[] = [
     city: "Bengaluru",
     label: "Regional Office",
     address:
-      "103, 2nd Main Road, Banashankari 3rd Stage, 3rd Phase, Bangalore - 560085, Karnataka",
+      "103, 2nd Main Road, Banashankari 3rd Stage, 3rd Phase, Bengaluru - 560085, Karnataka",
   },
   {
     city: "Pune",
@@ -138,79 +161,138 @@ export const OFFICES: OfficeLocation[] = [
     city: "Ahmedabad",
     label: "Regional Office",
     address:
-      "Office No: A-408, Money Plant High Street, Jagatpur Road, SG Highway, Nr. BSNL Office, Gota, Ahmedabad, Gujarat - 382470",
+      "Office No. A-408, Money Plant High Street, Jagatpur Road, SG Highway, Nr. BSNL Office, Gota, Ahmedabad, Gujarat - 382470",
   },
   {
     city: "Visakhapatnam",
     label: "Regional Office",
     address:
-      "Flat No: S-5, 2nd Floor, Classic Plaza, Near Saraswati Park, Dabagardens, Visakhapatnam, A.P. - 530020",
+      "Flat No. S-5, 2nd Floor, Classic Plaza, Near Saraswati Park, Dabagardens, Visakhapatnam, Andhra Pradesh - 530020",
   },
 ];
 
-export const CERTIFICATIONS: CertificationItem[] = [
+/**
+ * Audit note (Task 8):
+ * Certificate images published on https://www.addsofttech.com/certification.html
+ * are issued under the former name "ADDSOFT TECHNOLOGIES PVT. LTD." and carry
+ * expiry dates in 2021–2022. Do NOT represent them as currently valid until
+ * updated renewal certificates are supplied by the company.
+ */
+export const HISTORICAL_CERTIFICATIONS: CertificationItem[] = [
   {
     code: "ISO 9001:2015",
-    title: "Quality Management Systems",
-    scope: "Consistent quality processes across software engineering, IT services, and hardware manufacturing.",
+    title: "Quality Management System",
+    certificateNumber: "QM/1909AD/2187",
+    issuedDate: "28.09.2019",
+    expiryDate: "27.09.2022",
+    issuedEntity: "ADDSOFT TECHNOLOGIES PVT. LTD.",
+    issuer: "International Benchmarking & Certifications (IB&C)",
+    statusNote: "Published certificate expired — renewal confirmation pending",
     iconName: "shield",
   },
   {
     code: "ISO 14001:2015",
     title: "Environmental Management System",
-    scope: "Structured environmental responsibility across manufacturing and operational facilities.",
+    certificateNumber: "EM/1909AD/2188",
+    issuedDate: "28.09.2019",
+    expiryDate: "27.09.2022",
+    issuedEntity: "ADDSOFT TECHNOLOGIES PVT. LTD.",
+    issuer: "International Benchmarking & Certifications (IB&C)",
+    statusNote: "Published certificate expired — renewal confirmation pending",
     iconName: "leaf",
   },
   {
     code: "ISO/IEC 20000-1:2011",
     title: "IT Service Management System",
-    scope: "Disciplined IT service delivery, incident management, and enterprise infrastructure support.",
+    certificateNumber: "IT/1806AD/1473",
+    issuedDate: "05.06.2018",
+    expiryDate: "04.06.2021",
+    issuedEntity: "ADDSOFT TECHNOLOGIES PVT. LTD.",
+    issuer: "International Benchmarking & Certifications (IB&C)",
+    statusNote: "Published certificate expired — renewal confirmation pending",
     iconName: "server",
   },
   {
     code: "ISO/IEC 27001:2013",
-    title: "Information Security Management",
-    scope: "Verified security controls protecting corporate systems, client environments, and data integrity.",
+    title: "Information Security Management System",
+    certificateNumber: "IS/1810AD/1691",
+    issuedDate: "24.10.2018",
+    expiryDate: "23.10.2021",
+    issuedEntity: "ADDSOFT TECHNOLOGIES PVT. LTD.",
+    issuer: "International Benchmarking & Certifications (IB&C)",
+    statusNote: "Published certificate expired — renewal confirmation pending",
     iconName: "lock",
   },
 ];
 
+/**
+ * Complete Investor Relations directory matching https://www.addsofttech.com/
+ * Entries whose official portal link currently points to "#" have href: null
+ * rather than creating fake links or downloadable documents.
+ */
 export const INVESTOR_CATEGORIES: InvestorDocumentCategory[] = [
+  {
+    title: "Annual Return",
+    description: "Statutory annual return filings maintained under corporate disclosures.",
+    periodNote: "Official company filing",
+    href: null,
+    statusNote: "Direct URL not yet published on addsofttech.com — request via grievance desk",
+  },
   {
     title: "Annual Reports",
     description: "Published corporate annual reports and performance disclosures for stakeholders.",
-    periodNote: "FY 2020–21 through FY 2024–25",
+    periodNote: "Official investor portal",
     href: "https://www.addsofttech.com/Annual-Report.html",
   },
   {
-    title: "Financials & Annual Returns",
-    description: "Audited financial statements and statutory annual return filings.",
-    periodNote: "Published per regulatory schedule",
+    title: "Financials",
+    description: "Audited financial statements and statutory financial disclosures.",
+    periodNote: "Official investor portal",
     href: "https://www.addsofttech.com/financials.html",
   },
   {
     title: "Initial Public Offer (IPO)",
-    description: "Draft Red Herring Prospectus (DRHP) and public issue filings.",
+    description: "Draft Red Herring Prospectus (DRHP), public announcement, and industry report filings.",
     periodNote: "Public issue disclosures",
     href: "https://www.addsofttech.com/ipo.html",
   },
   {
+    title: "Policies",
+    description: "Board policies, code of conduct, insider trading code, whistle blower, POSH, and CSR policies.",
+    periodNote: "17 published policy records",
+    href: "https://www.addsofttech.com/polices.html",
+  },
+  {
+    title: "Corporate Governance",
+    description: "Board governance disclosures and statutory committee frameworks.",
+    periodNote: "Official corporate governance section",
+    href: null,
+    statusNote: "Direct URL not yet published on addsofttech.com — request via grievance desk",
+  },
+  {
     title: "Shareholding Pattern",
-    description: "Shareholder category breakdowns and equity ownership records.",
+    description: "Published shareholder lists for FY 23, FY 24, and FY 25.",
     periodNote: "FY 2022–23 through FY 2024–25",
     href: "https://www.addsofttech.com/shareholding-pattern.html",
   },
   {
-    title: "Corporate Policies",
-    description: "Chartered documents, board policies, codes of conduct, and governance disclosures.",
-    periodNote: "Official governance repository",
-    href: "https://www.addsofttech.com/polices.html",
+    title: "Chartered Documents",
+    description: "Memorandum and Articles of Association and constitutional filings.",
+    periodNote: "Official corporate records",
+    href: null,
+    statusNote: "Direct URL not yet published on addsofttech.com — request via grievance desk",
   },
   {
     title: "Investor Grievances",
-    description: "Dedicated compliance contact channel for shareholder queries and grievance redressal.",
-    periodNote: "Direct corporate desk",
-    href: "mailto:addsoft@addsofttech.com",
+    description: "Dedicated corporate contact channel for shareholder queries and grievance redressal.",
+    periodNote: "Direct escalation desk",
+    href: "mailto:addsoft@addsofttech.com?subject=Investor%20Grievance%20%E2%80%94%20ADDsoft%20Technologies",
+  },
+  {
+    title: "E-Waste Management",
+    description: "E-Waste handling, recycling awareness, and environmental responsibility disclosures.",
+    periodNote: "Official company information page",
+    href: "/e-waste",
   },
 ];
 
@@ -219,30 +301,30 @@ export const FAQS: FaqItem[] = [
     category: "Kiosks",
     question: "What types of self-service kiosks does ADDsoft Technologies manufacture?",
     answer:
-      "We design and manufacture Information Kiosks (ATINF), Bill Payment Kiosks, Railway Crew Management System (CMS) and PNR Kiosks, Safety Training Kiosks (STK / ASTK) and Group Training Systems (GTS), Restaurant Self-Ordering Kiosks, and BFSI kiosks including Passbook Printing Kiosks and UPI Coin Changers.",
+      "We design and manufacture Information Kiosks (including ATINF), Bill Payment Kiosks, Railway Crew Management System (CMS) and PNR Kiosks, Mobile Charging Kiosks, Video Conference Kiosks, Feedback Kiosks, Safety Training Kiosks, Group Training Systems, Restaurant Self-Ordering Kiosks, Industrial Kiosks, and BFSI Passbook Printing Kiosks and UPI Coin Changers.",
   },
   {
     category: "Manufacturing",
     question: "Are steel enclosures and hardware peripherals customized in-house?",
     answer:
-      "Yes. ADDsoft handles rapid industrial design, sheet-metal fabrication, specialized powder coating, electromechanical assembly, and quality inspection in-house—configuring screens, breath analyzers, thermal printers, scanners, or locker modules to exact site requirements.",
+      "Yes. ADDsoft handles industrial design, sheet-metal fabrication, specialized powder coating, electromechanical assembly, and quality inspection in-house—configuring screens, breath analyzers, thermal printers, scanners, or locker modules to exact site requirements.",
   },
   {
     category: "Displays",
-    question: "How does AT-Signage manage multi-location displays?",
+    question: "What digital signage and LED display systems are offered?",
     answer:
-      "AT-Signage provides centralized, remote-controlled scheduling and content distribution across distributed locations—supporting video, imagery, scrollable tickers, HTML/web dashboards, digital notice boards, wayfinders, FIDS, and indoor/outdoor LED video walls.",
+      "Our display range covers Digital Signage, Digital Notice Boards, Digital Directories, Way Finders, Integrated Dashboards, Flight Information Display Systems (FIDS), Digital Standees, Environment Displays, Online Data Monitoring Displays, Indoor LED Video Walls, Outdoor LED Video Walls, Variable Message Displays, Smart TVs, LED Monitors, and Interactive Panels.",
   },
   {
     category: "Procurement",
-    question: "Are ADDsoft products procured through government and railway channels?",
+    question: "Are ADDsoft products supplied through government and railway channels?",
     answer:
-      "Yes. ADDsoft actively supplies government bodies, PSUs, defense, and the Ministry of Railways through GeM (Government e-Marketplace) and IREPS (Indian Railways E-Procurement System).",
+      "Yes. ADDsoft participates in government and institutional procurement including GeM (Government e-Marketplace) and IREPS (Indian Railways E-Procurement System).",
   },
   {
     category: "Support",
-    question: "How do clients reach ADDsoft for technical support or AMC?",
+    question: "How do clients reach ADDsoft for technical support or service requests?",
     answer:
-      "Reach our support desk via toll-free 18008891980, corporate line +91-0671 3541001, or addsoft@addsofttech.com, backed by field teams across 10 cities in India.",
+      "Reach our support desk via toll-free 18008891980, corporate line +91-0671 3541001, or addsoft@addsofttech.com, backed by offices across 10 cities in India.",
   },
 ];

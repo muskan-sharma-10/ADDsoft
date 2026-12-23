@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { COMPANY, CERTIFICATIONS, SOCIAL_LINKS } from "@/data/company";
+import { COMPANY, SOCIAL_LINKS } from "@/data/company";
 import { FOOTER_COMPANY_LINKS } from "@/data/navigation";
 import { SERVICES } from "@/data/services";
 import { PRODUCTS } from "@/data/products";
@@ -39,7 +39,7 @@ export function Footer() {
         <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-3 space-y-5">
             <p className="text-sm leading-relaxed text-stonegrey">
-              Headquartered in Cuttack, Odisha since {COMPANY.foundedYear}. Engineering integrated IT infrastructure, self-service systems, displays, and enterprise software across India.
+              Headquartered in Cuttack, Odisha since {COMPANY.foundedYear}. Engineering integrated IT infrastructure, end-user computing, self-service kiosks, displays, vending systems, and enterprise software across India.
             </p>
             <p className="font-mono text-[11px] text-steel">
               CIN {COMPANY.cin}
@@ -91,7 +91,7 @@ export function Footer() {
           <div className="lg:col-span-2">
             <h3 className="label-mono text-steel">Products</h3>
             <ul className="mt-5 space-y-2.5 text-sm">
-              {PRODUCTS.slice(0, 8).map((product) => (
+              {PRODUCTS.filter((p) => p.featured).map((product) => (
                 <li key={product.slug}>
                   <Link
                     href={`/products/${product.slug}`}
@@ -130,16 +130,6 @@ export function Footer() {
                 </a>
               </p>
             </div>
-            <div className="pt-3 flex flex-wrap gap-2">
-              {CERTIFICATIONS.map((c) => (
-                <span
-                  key={c.code}
-                  className="border border-white/12 px-2 py-1 font-mono text-[10px] text-stonegrey"
-                >
-                  {c.code}
-                </span>
-              ))}
-            </div>
           </div>
         </div>
       </div>
@@ -149,6 +139,9 @@ export function Footer() {
         <div className="container-editorial flex flex-col items-start justify-between gap-4 py-6 text-xs text-steel sm:flex-row sm:items-center">
           <p>© {year} {COMPANY.legalName}. All rights reserved.</p>
           <div className="flex flex-wrap gap-6">
+            <Link href="/e-waste" className="hover:text-warm transition-colors">
+              E-Waste Management
+            </Link>
             <Link href="/investors" className="hover:text-warm transition-colors">
               Investor Relations
             </Link>

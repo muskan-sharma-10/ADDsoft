@@ -3,11 +3,10 @@
 import React from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { CERTIFICATIONS, CLIENT_LOGOS, COMPANY } from "@/data/company";
+import { CLIENT_LOGOS, COMPANY, HISTORICAL_CERTIFICATIONS } from "@/data/company";
 import { EditorialReveal } from "@/components/ui/MotionPrimitives";
 
 export function ClientsTrustSection() {
-  // Showcase a curated 18 real verified logos cleanly on the homepage; all 24 on /clients
   const curated = CLIENT_LOGOS.slice(0, 18);
 
   return (
@@ -61,11 +60,24 @@ export function ClientsTrustSection() {
           ))}
         </div>
 
-        {/* Verified ISO Standards Ledger */}
+        {/* Honest Historical ISO Registration Reference (Not Claimed as Currently Active) */}
         <div className="pt-16">
-          <p className="label-mono text-steel">Quality & Security Certifications</p>
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <p className="label-mono text-steel">Historical ISO Registrations</p>
+              <p className="mt-2 max-w-2xl text-xs leading-relaxed text-steel-dark">
+                The certificates currently published on addsofttech.com were issued under the former entity name and display expiry dates in 2021–2022. Updated renewal certificates should be confirmed directly with ADDsoft Technologies Limited before referencing active certification status.
+              </p>
+            </div>
+            <Link
+              href="/about#certifications"
+              className="editorial-link shrink-0 font-mono text-[11px] uppercase tracking-[0.2em] text-charcoal"
+            >
+              View Record <ArrowUpRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
           <div className="mt-8 grid grid-cols-1 gap-y-8 sm:grid-cols-2 lg:grid-cols-4 sm:gap-x-10">
-            {CERTIFICATIONS.map((cert) => (
+            {HISTORICAL_CERTIFICATIONS.map((cert) => (
               <div key={cert.code} className="border-t border-charcoal/15 pt-5">
                 <p className="font-mono text-xs font-medium tracking-[0.1em] text-charcoal">
                   {cert.code}
@@ -73,8 +85,11 @@ export function ClientsTrustSection() {
                 <h3 className="mt-2 font-display text-lg font-medium text-charcoal">
                   {cert.title}
                 </h3>
-                <p className="mt-2 text-xs leading-relaxed text-steel-dark">
-                  {cert.scope}
+                <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.12em] text-steel">
+                  Cert: {cert.certificateNumber}
+                </p>
+                <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.12em] text-steel">
+                  Published Expiry: {cert.expiryDate}
                 </p>
               </div>
             ))}

@@ -9,11 +9,12 @@ export const PRIMARY_NAV: NavItem[] = [
 ];
 
 export const COMPANY_DROPDOWN = [
-  { label: "Overview", href: "/about", meta: "Heritage & leadership since 2005" },
+  { label: "Overview", href: "/about", meta: "Heritage & mission since 2005" },
   { label: "Clients", href: "/clients", meta: "Enterprises, PSUs & public sector" },
-  { label: "Applications", href: "/case-studies", meta: "Solution deployment architectures" },
-  { label: "Careers", href: "/careers", meta: "Engineering & growth opportunities" },
+  { label: "Applications", href: "/case-studies", meta: "Product deployment architectures" },
+  { label: "Careers", href: "/careers", meta: "Engineering & growth roles" },
   { label: "Support", href: "/support", meta: "Customer care & AMC assistance" },
+  { label: "E-Waste", href: "/e-waste", meta: "Handling & recycling responsibility" },
 ];
 
 export const FOOTER_COMPANY_LINKS = [
@@ -24,5 +25,6 @@ export const FOOTER_COMPANY_LINKS = [
   { label: "Careers", href: "/careers" },
   { label: "Support", href: "/support" },
   { label: "Investors", href: "/investors" },
+  { label: "E-Waste Management", href: "/e-waste" },
   { label: "Contact", href: "/contact" },
 ];

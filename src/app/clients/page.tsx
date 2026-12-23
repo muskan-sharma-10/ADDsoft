@@ -1,13 +1,13 @@
 import React from "react";
 import { buildMetadata } from "@/lib/seo";
-import { CERTIFICATIONS, CLIENT_LOGOS, COMPANY } from "@/data/company";
+import { CLIENT_LOGOS, COMPANY, HISTORICAL_CERTIFICATIONS } from "@/data/company";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { ContactExperienceSection } from "@/components/home/ContactExperienceSection";
 
 export const metadata = buildMetadata({
   title: "Clients & Trust",
   description:
-    "Verified clients, public-sector procurement channels, and ISO management certifications of ADDsoft Technologies Limited.",
+    "Official client directory, procurement channels, and published certificate records of ADDsoft Technologies Limited.",
   path: "/clients",
 });
 
@@ -17,7 +17,7 @@ export default function ClientsPage() {
       <PageHeader
         eyebrow="Clients & Trust"
         title="Long-standing relationships across industry & public sector."
-        description="Selected organizations sourced from ADDsoft Technologies' official client directory, alongside verified procurement channels and ISO standards."
+        description="Selected organizations sourced from ADDsoft Technologies' official client directory, alongside institutional procurement channels."
         breadcrumbs={[{ label: "Clients" }]}
       />
 
@@ -54,13 +54,17 @@ export default function ClientsPage() {
           </div>
 
           <div className="mt-20 border-t border-charcoal/15 pt-12">
-            <p className="label-mono text-steel">Verified ISO Standards</p>
+            <p className="label-mono text-steel">Historical ISO Certificate Records</p>
+            <p className="mt-2 max-w-3xl text-xs leading-relaxed text-steel-dark">
+              Certificate scans published on addsofttech.com display expiry dates between 2021 and 2022 under the former entity name. Contact ADDsoft directly for updated renewal certificates before referencing current active certification.
+            </p>
             <div className="mt-8 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
-              {CERTIFICATIONS.map((c) => (
-                <div key={c.code} className="border-t border-charcoal/12 pt-5">
+              {HISTORICAL_CERTIFICATIONS.map((c) => (
+                <div key={c.code} className="border-t border-charcoal/12 pt-5 space-y-1.5">
                   <p className="font-mono text-xs text-charcoal">{c.code}</p>
-                  <h3 className="mt-2 font-display text-lg font-medium text-charcoal">{c.title}</h3>
-                  <p className="mt-2 text-xs leading-relaxed text-steel-dark">{c.scope}</p>
+                  <h3 className="font-display text-lg font-medium text-charcoal">{c.title}</h3>
+                  <p className="font-mono text-[10px] text-steel">No: {c.certificateNumber}</p>
+                  <p className="font-mono text-[10px] text-steel">Expiry: {c.expiryDate}</p>
                 </div>
               ))}
             </div>

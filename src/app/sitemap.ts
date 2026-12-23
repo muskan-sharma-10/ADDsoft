@@ -16,32 +16,31 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/support",
     "/contact",
     "/investors",
+    "/e-waste",
     "/privacy-policy",
     "/terms-and-conditions",
   ];
 
   const now = new Date();
 
-  const staticEntries: MetadataRoute.Sitemap = staticRoutes.map((route) => ({
-    url: `${SITE_URL}${route}`,
-    lastModified: now,
-    changeFrequency: route === "" ? "weekly" : "monthly",
-    priority: route === "" ? 1 : route === "/products" || route === "/services" ? 0.9 : 0.75,
-  }));
-
-  const serviceEntries: MetadataRoute.Sitemap = SERVICES.map((service) => ({
-    url: `${SITE_URL}/services/${service.slug}`,
-    lastModified: now,
-    changeFrequency: "monthly",
-    priority: 0.8,
-  }));
-
-  const productEntries: MetadataRoute.Sitemap = PRODUCTS.map((product) => ({
-    url: `${SITE_URL}/products/${product.slug}`,
-    lastModified: now,
-    changeFrequency: "monthly",
-    priority: 0.85,
-  }));
-
-  return [...staticEntries, ...serviceEntries, ...productEntries];
+  return [
+    ...staticRoutes.map((route) => ({
+      url: `${SITE_URL}${route}`,
+      lastModified: now,
+      changeFrequency: route === "" ? ("weekly" as const) : ("monthly" as const),
+      priority: route === "" ? 1 : route === "/products" || route === "/services" ? 0.9 : 0.75,
+    })),
+    ...SERVICES.map((service) => ({
+      url: `${SITE_URL}/services/${service.slug}`,
+      lastModified: now,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
+    ...PRODUCTS.map((product) => ({
+      url: `${SITE_URL}/products/${product.slug}`,
+      lastModified: now,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
+  ];
 }

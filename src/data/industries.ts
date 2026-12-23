@@ -8,17 +8,17 @@ export const INDUSTRIES: IndustryItem[] = [
     shortName: "Railways",
     iconName: "train",
     summary:
-      "Crew Management System (CMS) kiosks with breath analyzers, PNR enquiry terminals, ATVMs, UTS thermal printers, and station display systems.",
+      "Crew Management System (CMS) kiosks with breath analyzers, PNR enquiry terminals, Automatic Ticket Vending Machines (ATVM), thermal printers, and station display systems.",
     context:
       "Active supply domain serving Ministry of Railways requirements through IREPS and GeM.",
     solutions: [
       "Railway CMS Kiosks with integrated breath analyzer options",
-      "Automatic Ticket Vending Machines (ATVM) & PNR Kiosks",
-      "Passenger Information Display Systems & Variable Message Displays",
-      "UTS Railway Thermal Printers and rugged public enclosures",
+      "Automatic Ticket Vending Machines (ATVM) & Railway PNR Kiosks",
+      "Digital Notice Boards, Directories & Variable Message Displays",
+      "Thermal Printers and ruggedized station enclosures",
     ],
     image: "/images/product-railway-kiosk.jpg",
-    featuredProducts: ["railway-cms-kiosk", "vending-machines", "digital-signage"],
+    featuredProducts: ["railway-cms-kiosk", "automatic-ticket-vending-machine", "railway-pnr-kiosk"],
   },
   {
     id: "banking-finance",
@@ -29,15 +29,15 @@ export const INDUSTRIES: IndustryItem[] = [
     summary:
       "Self-service branch automation engineered to relieve routine teller workloads and simplify customer transactions.",
     context:
-      "Trusted by banking and financial institutions including State Bank of India among verified clients.",
+      "Trusted by banking and financial institutions including State Bank of India among listed clients.",
     solutions: [
       "Passbook Printing Kiosks and branch information terminals",
       "Bill Payment Kiosks and UPI Coin Changers",
-      "Digital notice boards and branch queue signage",
-      "Secure IT infrastructure, network racks, and thin clients",
+      "Digital Notice Boards and branch queue signage",
+      "End User Computing endpoints (All-in-One PCs, Thin Clients, Desktops)",
     ],
     image: "/images/product-bfsi-kiosk.jpg",
-    featuredProducts: ["bfsi-kiosk", "bill-payment-kiosk", "digital-signage"],
+    featuredProducts: ["passbook-printing-kiosk", "upi-coin-changer", "bill-payment-kiosk"],
   },
   {
     id: "manufacturing",
@@ -46,17 +46,17 @@ export const INDUSTRIES: IndustryItem[] = [
     shortName: "Manufacturing",
     iconName: "factory",
     summary:
-      "Industrial safety compliance kiosks, group training systems, environmental displays, ERP, and warehouse platforms built for plant operations.",
+      "Industrial safety compliance kiosks, group training systems, environment displays, ERP software, and warehouse management built for plant operations.",
     context:
       "Serving leading industrial manufacturers including Tata Steel, NALCO, Vedanta, Michelin, L&T, and Dalmia Bharat.",
     solutions: [
       "Safety Training Kiosks (STK / ASTK) for worker and driver induction",
       "Group Training Systems (GTS) for collective assessments",
-      "Environment Displays and plant Variable Message Displays",
-      "ERP Software, Warehouse Management & Payroll Systems",
+      "Environment Displays & Online Data Monitoring Displays",
+      "ERP Software, Warehouse Management, Payroll & Tools Keeper",
     ],
     image: "/assets/editorial/steel-fabrication.jpg",
-    featuredProducts: ["safety-training-kiosk", "erp-solutions", "led-video-wall"],
+    featuredProducts: ["safety-training-kiosk", "group-training-system", "erp-software"],
   },
   {
     id: "government",
@@ -69,13 +69,13 @@ export const INDUSTRIES: IndustryItem[] = [
     context:
       "Serving public-sector institutions including IndianOil, HPCL, IFFCO, BSNL, OCAC, OPTCL, BEML, and Paradip Port Trust.",
     solutions: [
-      "Information Kiosks (ATINF) and bill payment terminals",
-      "Indoor & outdoor LED Video Walls and public notice boards",
-      "Digital Lockers and sanitary hygiene vending/incinerator units",
-      "Enterprise IT infrastructure, web portals & ISO-aligned hosting",
+      "Information Kiosks (ATINF) and Bill Payment Kiosks",
+      "Indoor & Outdoor LED Video Walls and Digital Notice Boards",
+      "Luggage Lockers, Mobile Digital Lockers & Sanitary Vending Machines",
+      "Infrastructure Services, Web Hosting & End User Computing",
     ],
     image: "/assets/editorial/led-wall-lobby.jpg",
-    featuredProducts: ["information-kiosk", "led-video-wall", "digital-signage"],
+    featuredProducts: ["information-kiosk-atinf", "indoor-led-video-wall", "digital-signage"],
   },
   {
     id: "healthcare",
@@ -86,15 +86,15 @@ export const INDUSTRIES: IndustryItem[] = [
     summary:
       "Interactive wayfinding, patient information kiosks, centralized notice boards, and hygiene automation for clinical environments.",
     context:
-      "Serving major healthcare institutions including AIIMS and Apollo Hospitals among verified clients.",
+      "Serving major healthcare institutions including AIIMS and Apollo Hospitals among listed clients.",
     solutions: [
-      "Interactive Information Kiosks & Digital Wayfinders",
-      "Remote-managed AT-Signage boards for OPD and waiting areas",
-      "Sanitary Napkin Vending Machines & Smoke-Controlled Incinerators",
-      "Reliable IT infrastructure, thin clients, and All-in-One PCs",
+      "Interactive Information Kiosks & Way Finders",
+      "Digital Signage & Digital Directories for OPD and waiting areas",
+      "Automatic Sanitary Vending Machines & Incinerators with Smoke Control Unit",
+      "All-in-One PCs, Thin Clients & Desktop Computers",
     ],
     image: "/images/product-info-kiosk.jpg",
-    featuredProducts: ["information-kiosk", "digital-signage", "vending-machines"],
+    featuredProducts: ["information-kiosk", "way-finder", "automatic-sanitary-vending-machine"],
   },
   {
     id: "retail",
@@ -103,17 +103,17 @@ export const INDUSTRIES: IndustryItem[] = [
     shortName: "Retail",
     iconName: "shoppingBag",
     summary:
-      "Architectural LED displays, slim digital standees, self-billing terminals, and automated vending enhancing customer journeys.",
+      "Architectural LED displays, freestanding digital standees, self-billing terminals, and automated vending enhancing customer journeys.",
     context:
       "Supported by ADDsoft's display hardware, self-service billing, and vending product ecosystems.",
     solutions: [
-      "Digital Standees (32\"–84\"), Interactive Panels & Large Format Displays",
+      "Digital Standees, Smart TVs & Commercial Display Walls",
       "Indoor & Outdoor LED Video Walls",
-      "Self-Service Billing, Payment, and Wayfinding Kiosks",
-      "Water Bottle & Snack Vending Machines",
+      "Feedback Kiosks, Bill Payment Kiosks & Way Finders",
+      "Water Bottle & Snacks Vending Machines",
     ],
     image: "/assets/editorial/signage-concourse.jpg",
-    featuredProducts: ["digital-signage", "led-video-wall", "vending-machines"],
+    featuredProducts: ["digital-standee", "indoor-led-video-wall", "snacks-vending-machine"],
   },
   {
     id: "hospitality",
@@ -122,16 +122,16 @@ export const INDUSTRIES: IndustryItem[] = [
     shortName: "Hospitality",
     iconName: "utensils",
     summary:
-      "Modern self-ordering kiosks, digital menu signage, and guest directory displays engineered to streamline ordering.",
+      "Modern self-ordering kiosks, digital signage, and guest directory displays engineered to streamline ordering.",
     context:
-      "Supported by dedicated Restaurant Self-Ordering Kiosks and AT-Signage digital display systems.",
+      "Supported by dedicated Restaurant Self Ordering Kiosks and Digital Signage systems.",
     solutions: [
-      "Restaurant Self-Ordering Kiosks with digital payment support",
-      "Digital menu boards and promotional AT-Signage displays",
-      "Interactive lobby directories and feedback kiosks",
-      "Digital lockers and automated guest convenience vending",
+      "Restaurant Self Ordering Kiosks with digital payment support",
+      "Digital Signage and Digital Standee displays",
+      "Interactive lobby directories and Feedback Kiosks",
+      "Mobile Charging Kiosks and Luggage Lockers",
     ],
     image: "/images/product-ordering-kiosk.jpg",
-    featuredProducts: ["restaurant-self-ordering-kiosk", "digital-signage", "information-kiosk"],
+    featuredProducts: ["restaurant-self-ordering-kiosk", "digital-signage", "mobile-charging-kiosk"],
   },
 ];

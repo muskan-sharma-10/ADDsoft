@@ -8,7 +8,12 @@ export interface OfficeLocation {
 export interface CertificationItem {
   code: string;
   title: string;
-  scope: string;
+  certificateNumber: string;
+  issuedDate: string;
+  expiryDate: string;
+  issuedEntity: string;
+  issuer: string;
+  statusNote: string;
   iconName: "shield" | "leaf" | "server" | "lock";
 }
 
@@ -48,10 +53,14 @@ export interface ServiceItem {
 }
 
 export type ProductCategory =
-  | "Self-Service Kiosks"
-  | "Digital Displays & Signage"
-  | "Vending & Automation"
-  | "Enterprise Software";
+  | "Self Service Kiosk"
+  | "Digital Signage"
+  | "BFSI"
+  | "Software"
+  | "End User Computing"
+  | "Vending Machines"
+  | "LED Display"
+  | "Other Products";
 
 export interface ProductSpec {
   label: string;
@@ -128,7 +137,8 @@ export interface InvestorDocumentCategory {
   title: string;
   description: string;
   periodNote: string;
-  href: string;
+  href: string | null;
+  statusNote?: string;
 }
 
 export interface NavItem {

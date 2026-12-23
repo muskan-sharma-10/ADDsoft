@@ -35,7 +35,7 @@ export default function PrivacyPolicyPage() {
           <div>
             <h2 className="font-display text-2xl font-light text-charcoal">3. Security Practices</h2>
             <p className="mt-3">
-              {COMPANY.legalName} aligns internal information security controls with ISO/IEC 27001:2013 practices to safeguard corporate and client data.
+              {COMPANY.legalName} applies reasonable administrative and technical safeguards to protect submitted enquiries and maintain confidentiality of corporate communications.
             </p>
           </div>
           <div>
