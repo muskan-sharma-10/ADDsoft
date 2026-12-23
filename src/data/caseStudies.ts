@@ -1,56 +1,50 @@
-import type { CaseStudyItem } from "@/types";
+import type { ApplicationStory } from "@/types";
 
 /**
- * NOTE: Verified client-specific project narratives and quantitative KPIs
- * are not publicly published on addsofttech.com. Rather than inventing client
- * projects or fabricated results, these entries are clearly marked as
- * Solution Architecture Blueprints / Placeholders ready to be populated with
- * approved client case studies.
+ * Product application stories illustrating real ADDsoft architectures
+ * without inventing client names, unpublished KPIs, or fabricated outcomes.
  */
-export const CASE_STUDIES: CaseStudyItem[] = [
+export const APPLICATION_STORIES: ApplicationStory[] = [
   {
-    slug: "railway-crew-management-blueprint",
-    title: "Railway Crew Management & Self-Service Transit Deployment",
-    industry: "Railway & Transportation",
-    isPlaceholder: true,
-    statusLabel: "Solution Blueprint — Client Details Pending Verification",
-    challenge:
-      "High-volume railway divisions require dependable, 24×7 self-service terminals for crew sign-on/off, breath-analysis screening, PNR enquiries, and automated ticketing under demanding station environments.",
-    solution:
-      "Ruggedized powder-coated steel CMS kiosks, ATVMs, and UTS thermal printing hardware integrated with responsive touchscreen interfaces and centralized telemetry.",
-    outcome:
-      "[Verified project metrics — station count, uptime, and processing time improvements — to be inserted from approved client sign-off.]",
-    image: "/images/product-led-wall.jpg",
-    tags: ["CMS Kiosk", "ATVM", "Indian Railways"],
+    slug: "railway-crew-and-ticketing-ecosystem",
+    index: "01",
+    title: "Crew Management & Self-Service Transit Architecture",
+    sector: "Railways & Public Transit",
+    context:
+      "High-volume railway divisions depend on continuous self-service hardware capable of supporting crew sign-on/off, safety screening, passenger PNR lookup, and unattended ticketing inside busy station concourses.",
+    architecture:
+      "Powder-coated steel CMS kiosks equipped with touchscreens, thin-client compute, and optional breath-analyzer bays operate alongside Automatic Ticket Vending Machines (ATVMs), UTS thermal printers, and Variable Message Displays.",
+    deploymentNote:
+      "Engineered to align with Indian Railways operational workflows and procured via IREPS and GeM.",
+    image: "/images/product-railway-kiosk.jpg",
+    tags: ["Railway CMS", "ATVM", "UTS Printers"],
   },
   {
-    slug: "industrial-safety-induction-blueprint",
-    title: "Automated Industrial Safety Training & Compliance Gate",
-    industry: "Manufacturing & Industrial",
-    isPlaceholder: true,
-    statusLabel: "Solution Blueprint — Client Details Pending Verification",
-    challenge:
-      "Industrial plants onboarding daily contractors, drivers, and visitors face bottlenecks delivering consistent safety briefings, assessment verification, and compliant entry permits.",
-    solution:
-      "Safety Training Kiosks (STK) and Group Training Systems (GTS) delivering modular video induction, automated quiz scoring, permit generation, and optional breath-analyzer/locker variants.",
-    outcome:
-      "[Verified project metrics — throughput volume and audit readiness outcomes — to be inserted from approved client records.]",
-    image: "/images/about-manufacturing.jpg",
-    tags: ["Safety Training Kiosk", "GTS", "Manufacturing"],
+    slug: "industrial-safety-induction-system",
+    index: "02",
+    title: "Automated Industrial Safety Induction & Access Compliance",
+    sector: "Manufacturing & Heavy Industry",
+    context:
+      "Industrial facilities onboarding workers, contractors, and drivers every shift require consistent, multilingual safety training and verifiable assessment records before granting site access.",
+    architecture:
+      "Safety Training Kiosks (STK / ASTK) and Group Training Systems (GTS) combine Unicode multilingual audio-visual modules, automated quiz evaluations, and safety permit generation—with optional breath-analyzer, locker, or PPE vending integrations.",
+    deploymentNote:
+      "In-house enclosure fabrication ensures ruggedized reliability at factory gates and logistics depots.",
+    image: "/images/product-safety-kiosk.jpg",
+    tags: ["STK / ASTK", "GTS", "Multilingual"],
   },
   {
-    slug: "enterprise-digital-signage-network",
+    slug: "distributed-visual-communication-network",
+    index: "03",
     title: "Multi-Location Digital Signage & LED Video Wall Network",
-    industry: "Government & Corporate",
-    isPlaceholder: true,
-    statusLabel: "Solution Blueprint — Client Details Pending Verification",
-    challenge:
-      "Organizations operating distributed campuses, branches, and public halls struggle to update static boards promptly and maintain cohesive real-time visual communication.",
-    solution:
-      "Centralized AT-Signage content platform paired with commercial-grade LED Video Walls, digital standees, wayfinders, and live dashboard layouts managed remotely.",
-    outcome:
-      "[Verified project metrics — deployed screen count and campaign turnaround stats — to be inserted once verified.]",
-    image: "/images/product-digital-signage.jpg",
-    tags: ["AT-Signage", "LED Video Wall", "IoT"],
+    sector: "Enterprise, Healthcare & Civic",
+    context:
+      "Organizations operating dispersed campuses, banking halls, hospitals, and public terminals need centralized control over real-time announcements, directories, dashboards, and wayfinding.",
+    architecture:
+      "Fine-pitch indoor LED video walls (including ADD WALL-IN-P1.8) and 32\"–84\" bezel-less digital standees connect to the AT-Signage platform for scheduled distribution of video, imagery, scrollable tickers, and HTML5 dashboards.",
+    deploymentNote:
+      "Unified hardware, CMS software, and field support delivered under ISO/IEC 20000-1 and ISO 9001 frameworks.",
+    image: "/assets/editorial/led-wall-lobby.jpg",
+    tags: ["AT-Signage", "ADD WALL-IN-P1.8", "FIDS"],
   },
 ];

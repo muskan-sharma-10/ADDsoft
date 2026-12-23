@@ -4,13 +4,12 @@ import { ArrowUpRight } from "lucide-react";
 import { buildMetadata } from "@/lib/seo";
 import { SERVICES } from "@/data/services";
 import { PageHeader } from "@/components/layout/PageHeader";
-import { ServiceIcon } from "@/components/ui/IconMap";
-import { ContactCtaSection } from "@/components/home/ContactCtaSection";
+import { ContactExperienceSection } from "@/components/home/ContactExperienceSection";
 
 export const metadata = buildMetadata({
-  title: "Services",
+  title: "Capabilities",
   description:
-    "Explore ADDsoft Technologies' enterprise services: IT Infrastructure, Application Development, Web Development, Digital Signage, IoT Solutions, Manufacturing, Web Hosting, and Technology Consulting.",
+    "Software & digital engineering, IT infrastructure, AT-Signage displays, IoT solutions, web hosting, consulting, and in-house steel manufacturing.",
   path: "/services",
 });
 
@@ -18,57 +17,45 @@ export default function ServicesPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Our Services"
-        title="Integrated IT, Software, IoT & Manufacturing Services"
-        description="From resilient enterprise infrastructure and custom application engineering to AT-Signage deployment and in-house steel enclosure fabrication."
-        breadcrumbs={[{ label: "Services" }]}
+        eyebrow="Capabilities"
+        title="Eight disciplines engineered to work as one."
+        description="From software architecture and enterprise IT infrastructure to powder-coated steel enclosures and connected signage systems."
+        breadcrumbs={[{ label: "Capabilities" }]}
       />
 
-      <section className="bg-white py-20 lg:py-24">
-        <div className="container-wide">
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <section className="bg-warm py-20 lg:py-28">
+        <div className="container-editorial">
+          <div className="divide-y divide-charcoal/15 border-y border-charcoal/15">
             {SERVICES.map((service) => (
               <Link
                 key={service.slug}
                 href={`/services/${service.slug}`}
-                className="group flex flex-col justify-between rounded-3xl border border-slate-200/85 bg-white p-7 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:border-electric/35 hover:shadow-elevated"
+                className="group grid grid-cols-1 gap-6 py-10 transition-colors hover:bg-warm-light lg:grid-cols-12 lg:items-center lg:px-4"
               >
-                <div>
-                  <div className="flex items-start justify-between gap-4">
-                    <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-cloud text-electric-600 transition-colors group-hover:bg-brand-gradient group-hover:text-white">
-                      <ServiceIcon name={service.iconName} className="h-5 w-5" />
-                    </span>
-                    <span className="rounded-full bg-cloud px-3 py-1 text-[11px] font-semibold text-ink-subtle">
-                      {service.category}
-                    </span>
-                  </div>
-                  <h2 className="mt-6 font-display text-2xl font-bold text-navy group-hover:text-electric-600 transition-colors">
+                <div className="lg:col-span-2">
+                  <p className="label-mono text-steel">{service.index}</p>
+                  <p className="mt-1 text-xs text-steel-dark">{service.category}</p>
+                </div>
+                <div className="lg:col-span-4">
+                  <h2 className="font-display text-2xl font-light tracking-[-0.025em] text-charcoal sm:text-3xl">
                     {service.title}
                   </h2>
-                  <p className="mt-3 text-sm leading-relaxed text-ink-muted">
+                </div>
+                <div className="lg:col-span-5">
+                  <p className="text-sm leading-relaxed text-steel-dark">
                     {service.summary}
                   </p>
-                  <ul className="mt-5 space-y-1.5 text-xs text-ink-subtle">
-                    {service.capabilities.slice(0, 3).map((cap) => (
-                      <li key={cap} className="flex items-start gap-2">
-                        <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-electric" />
-                        <span>{cap}</span>
-                      </li>
-                    ))}
-                  </ul>
                 </div>
-
-                <span className="mt-7 inline-flex items-center gap-1.5 text-sm font-semibold text-electric-600">
-                  View Service Details
-                  <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </span>
+                <div className="flex lg:justify-end lg:col-span-1">
+                  <ArrowUpRight className="h-5 w-5 text-steel transition-transform group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-charcoal" />
+                </div>
               </Link>
             ))}
           </div>
         </div>
       </section>
 
-      <ContactCtaSection />
+      <ContactExperienceSection />
     </>
   );
 }

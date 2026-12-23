@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { PRODUCTS, getProductBySlug } from "@/data/products";
 import { buildMetadata } from "@/lib/seo";
 import { ProductDetailView } from "@/components/products/ProductDetailView";
-import { ContactCtaSection } from "@/components/home/ContactCtaSection";
+import { ContactExperienceSection } from "@/components/home/ContactExperienceSection";
 
 interface ProductPageProps {
   params: { slug: string };
@@ -31,7 +31,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
   return (
     <>
       <ProductDetailView product={product} />
-      <ContactCtaSection />
+      <ContactExperienceSection />
     </>
   );
 }

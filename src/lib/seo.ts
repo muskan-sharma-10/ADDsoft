@@ -16,7 +16,7 @@ export function buildMetadata({
   description,
   path = "/",
   keywords = [],
-  image = "/images/hero-ecosystem.jpg",
+  image = "/assets/editorial/led-wall-lobby.jpg",
 }: BuildMetadataArgs): Metadata {
   const canonicalUrl = `${SITE_URL}${path === "/" ? "" : path}`;
   const fullTitle = path === "/" ? title : `${title} | ADDsoft Technologies`;

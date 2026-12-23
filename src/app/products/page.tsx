@@ -2,12 +2,12 @@ import React from "react";
 import { buildMetadata } from "@/lib/seo";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { ProductsCatalog } from "@/components/products/ProductsCatalog";
-import { ContactCtaSection } from "@/components/home/ContactCtaSection";
+import { ContactExperienceSection } from "@/components/home/ContactExperienceSection";
 
 export const metadata = buildMetadata({
   title: "Products",
   description:
-    "Explore ADDsoft Technologies' self-service kiosks, Railway CMS & PNR terminals, Safety Training Kiosks, LED Video Walls, AT-Signage, Vending Machines, ATVMs, ERP, and Payroll software.",
+    "Self-service kiosks, Railway CMS & PNR terminals, Safety Training Kiosks, LED Video Walls, AT-Signage, Vending Machines, ERP, and Payroll systems.",
   path: "/products",
 });
 
@@ -15,19 +15,19 @@ export default function ProductsPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Product Catalog"
-        title="Smart Kiosks, Displays, Vending & Enterprise Software"
-        description="Explore our complete hardware and software lineup engineered in-house for railway transit, banking, industrial safety, public infrastructure, retail, and enterprise operations."
+        eyebrow="Product Archive"
+        title="Engineered hardware & enterprise software."
+        description="Browse our full product index spanning self-service kiosks, fine-pitch displays, automated vending, and enterprise software platforms."
         breadcrumbs={[{ label: "Products" }]}
       />
 
-      <section className="bg-cloud/40 py-16 lg:py-24">
-        <div className="container-wide">
+      <section className="bg-warm py-16 lg:py-24">
+        <div className="container-editorial">
           <ProductsCatalog />
         </div>
       </section>
 
-      <ContactCtaSection />
+      <ContactExperienceSection />
     </>
   );
 }

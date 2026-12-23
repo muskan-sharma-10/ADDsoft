@@ -2,7 +2,6 @@
 
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { ArrowUpRight, Search, X } from "lucide-react";
 import { PRODUCTS, PRODUCT_CATEGORIES } from "@/data/products";
 import type { ProductCategory } from "@/types";
@@ -11,45 +10,43 @@ import { cn } from "@/lib/utils";
 type FilterOption = "All" | ProductCategory;
 
 export function ProductsCatalog() {
-  const [selectedCategory, setSelectedCategory] = useState<FilterOption>("All");
+  const [selected, setSelected] = useState<FilterOption>("All");
   const [query, setQuery] = useState("");
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return PRODUCTS.filter((product) => {
-      const matchesCategory =
-        selectedCategory === "All" || product.category === selectedCategory;
-      const matchesQuery =
+    return PRODUCTS.filter((p) => {
+      const cat = selected === "All" || p.category === selected;
+      const text =
         !q ||
-        product.name.toLowerCase().includes(q) ||
-        product.shortDescription.toLowerCase().includes(q) ||
-        product.category.toLowerCase().includes(q) ||
-        (product.modelCode && product.modelCode.toLowerCase().includes(q));
-      return matchesCategory && matchesQuery;
+        p.name.toLowerCase().includes(q) ||
+        p.shortDescription.toLowerCase().includes(q) ||
+        (p.modelCode && p.modelCode.toLowerCase().includes(q));
+      return cat && text;
     });
-  }, [selectedCategory, query]);
+  }, [selected, query]);
 
   const tabs: FilterOption[] = ["All", ...PRODUCT_CATEGORIES];
 
   return (
     <div>
-      {/* Filter Toolbar */}
-      <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-        <div className="flex gap-2 overflow-x-auto pb-1" role="tablist" aria-label="Product Categories">
+      {/* Minimal Hairline Toolbar */}
+      <div className="flex flex-col gap-6 border-b border-charcoal/15 pb-6 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex gap-6 overflow-x-auto no-scrollbar pb-1" role="tablist">
           {tabs.map((tab) => {
-            const active = selectedCategory === tab;
+            const active = selected === tab;
             return (
               <button
                 key={tab}
                 type="button"
                 role="tab"
                 aria-selected={active}
-                onClick={() => setSelectedCategory(tab)}
+                onClick={() => setSelected(tab)}
                 className={cn(
-                  "shrink-0 rounded-full border px-4 py-2 text-sm font-semibold transition-all",
+                  "shrink-0 pb-2 font-mono text-[11px] uppercase tracking-[0.18em] transition-colors border-b",
                   active
-                    ? "border-navy bg-navy text-white shadow-soft"
-                    : "border-slate-200 bg-white text-ink-muted hover:border-electric/40 hover:text-navy"
+                    ? "border-charcoal text-charcoal"
+                    : "border-transparent text-steel hover:text-charcoal"
                 )}
               >
                 {tab}
@@ -58,90 +55,77 @@ export function ProductsCatalog() {
           })}
         </div>
 
-        <div className="relative w-full lg:w-72 shrink-0">
-          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+        <div className="relative w-full lg:w-64 shrink-0">
+          <Search className="pointer-events-none absolute left-0 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-steel" />
           <input
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search products or models..."
-            aria-label="Search products"
-            className="w-full rounded-full border border-slate-200 bg-white py-2.5 pl-10 pr-9 text-sm text-navy placeholder:text-slate-400 focus:border-electric focus:outline-none focus:ring-2 focus:ring-electric/20"
+            placeholder="Filter by product or model…"
+            aria-label="Filter products"
+            className="w-full border-b border-charcoal/20 bg-transparent py-2 pl-6 pr-6 text-sm text-charcoal placeholder:text-steel focus:border-charcoal focus:outline-none"
           />
           {query && (
             <button
               type="button"
               onClick={() => setQuery("")}
-              aria-label="Clear search"
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-navy"
+              aria-label="Clear filter"
+              className="absolute right-0 top-1/2 -translate-y-1/2 text-steel hover:text-charcoal"
             >
-              <X className="h-4 w-4" />
+              <X className="h-3.5 w-3.5" />
             </button>
           )}
         </div>
       </div>
 
-      {/* Results Count */}
-      <p className="mt-6 text-xs font-medium text-ink-subtle">
-        Showing <span className="font-semibold text-navy">{filtered.length}</span> of {PRODUCTS.length} product solutions
-      </p>
-
-      {/* Grid */}
+      {/* Product Grid */}
       {filtered.length === 0 ? (
-        <div className="mt-10 rounded-3xl border border-dashed border-slate-300 bg-cloud/50 p-14 text-center">
-          <p className="font-display text-lg font-bold text-navy">No matching products found</p>
-          <p className="mt-2 text-sm text-ink-muted">
-            Try clearing your search term or selecting a different category.
-          </p>
+        <div className="py-24 text-center">
+          <p className="font-display text-2xl font-light text-charcoal">No matching products found.</p>
           <button
             type="button"
             onClick={() => {
-              setSelectedCategory("All");
+              setSelected("All");
               setQuery("");
             }}
-            className="mt-5 rounded-full bg-navy px-5 py-2.5 text-sm font-semibold text-white hover:bg-electric-600 transition-colors"
+            className="editorial-link mt-6 font-mono text-[11px] uppercase tracking-[0.2em] text-charcoal"
           >
-            Reset Filters
+            Reset Archive
           </button>
         </div>
       ) : (
-        <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-14 grid grid-cols-1 gap-x-8 gap-y-16 md:grid-cols-2 lg:grid-cols-3">
           {filtered.map((product) => (
             <Link
               key={product.slug}
               href={`/products/${product.slug}`}
-              className="group flex flex-col overflow-hidden rounded-3xl border border-slate-200/85 bg-white shadow-soft transition-all duration-300 hover:-translate-y-1 hover:border-electric/35 hover:shadow-elevated"
+              data-cursor="View"
+              className="group flex flex-col"
             >
-              <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-100">
-                <Image
+              <div className="relative aspect-[4/3] w-full overflow-hidden bg-warm-muted">
+                <img
                   src={product.image}
                   alt={product.name}
-                  fill
-                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                  className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  loading="lazy"
+                  className="h-full w-full object-cover photo-grade transition-transform duration-700 ease-cinema group-hover:scale-[1.04]"
                 />
-                {product.modelCode && (
-                  <span className="absolute top-4 left-4 rounded-full bg-navy/85 px-3 py-1 text-[11px] font-semibold text-white backdrop-blur-md">
-                    {product.modelCode}
-                  </span>
-                )}
               </div>
-              <div className="flex flex-1 flex-col justify-between p-6">
+
+              <div className="mt-5 flex flex-1 flex-col justify-between border-b border-charcoal/12 pb-6">
                 <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.15em] text-electric-600">
-                    {product.category}
-                  </p>
-                  <h2 className="mt-2 font-display text-xl font-bold text-navy group-hover:text-electric-600 transition-colors">
+                  <div className="flex items-center justify-between gap-3">
+                    <p className="label-mono text-steel">
+                      {product.index} — {product.modelCode || product.category}
+                    </p>
+                    <ArrowUpRight className="h-4 w-4 text-steel transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-charcoal" />
+                  </div>
+                  <h2 className="mt-2 font-display text-2xl font-light tracking-[-0.025em] text-charcoal">
                     {product.name}
                   </h2>
-                  <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+                  <p className="mt-2 text-sm leading-relaxed text-steel-dark">
                     {product.shortDescription}
                   </p>
                 </div>
-                <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-navy group-hover:text-electric-600 transition-colors">
-                  Explore Product
-                  <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </span>
               </div>
             </Link>
           ))}

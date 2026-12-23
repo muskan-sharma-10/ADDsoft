@@ -1,60 +1,70 @@
 import React from "react";
 import Link from "next/link";
-import { Mail, MapPin, Phone, ShieldCheck } from "lucide-react";
-import { COMPANY, CERTIFICATIONS } from "@/data/company";
-import { FOOTER_QUICK_LINKS } from "@/data/navigation";
+import { ArrowUpRight } from "lucide-react";
+import { COMPANY, CERTIFICATIONS, SOCIAL_LINKS } from "@/data/company";
+import { FOOTER_COMPANY_LINKS } from "@/data/navigation";
 import { SERVICES } from "@/data/services";
 import { PRODUCTS } from "@/data/products";
-import { Logo } from "@/components/ui/Logo";
 
 export function Footer() {
-  const currentYear = new Date().getFullYear();
+  const year = new Date().getFullYear();
 
   return (
-    <footer className="relative overflow-hidden bg-navy text-slate-300 border-t border-white/10">
-      <div className="pointer-events-none absolute top-0 right-0 h-80 w-80 rounded-full bg-electric/10 blur-[120px]" />
-
-      {/* Main Footer Grid */}
-      <div className="container-wide relative z-10 py-16 lg:py-20">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12 lg:gap-8">
-          {/* Company column */}
-          <div className="lg:col-span-4">
-            <Link href="/" aria-label="ADDsoft Technologies Home">
-              <Logo variant="light" />
+    <footer className="bg-charcoal text-warm border-t border-white/10">
+      {/* Top Oversized Editorial Signoff */}
+      <div className="container-editorial pt-20 pb-16 lg:pt-28 lg:pb-20 border-b border-white/10">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-8">
+            <p className="label-mono text-stonegrey/70">ADDsoft Technologies Limited</p>
+            <h2 className="mt-5 font-display text-4xl font-light leading-[1.06] tracking-[-0.035em] text-warm sm:text-6xl lg:text-7xl">
+              Precision hardware.
+              <br />
+              Connected software.
+            </h2>
+          </div>
+          <div className="lg:col-span-4 lg:text-right">
+            <Link
+              href="/contact"
+              className="group inline-flex items-center gap-3 border border-white/25 px-7 py-4 font-mono text-xs uppercase tracking-[0.2em] text-warm transition-colors hover:bg-warm hover:text-charcoal"
+            >
+              Start a Conversation
+              <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Link>
-            <p className="mt-5 max-w-sm text-sm leading-relaxed text-slate-400">
-              {COMPANY.legalName} — an IT/ITES, enterprise software, and in-house hardware manufacturing company established in {COMPANY.foundedYear}, delivering self-service kiosks, digital signage, LED displays, and connected infrastructure across India.
-            </p>
-            <p className="mt-4 text-xs text-slate-500">
-              CIN: <span className="font-mono text-slate-400">{COMPANY.cin}</span>
-            </p>
+          </div>
+        </div>
+      </div>
 
-            {/* Verified ISO Badges */}
-            <div className="mt-6 flex flex-wrap gap-2">
-              {CERTIFICATIONS.map((cert) => (
-                <span
-                  key={cert.code}
-                  className="inline-flex items-center gap-1.5 rounded-md border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[11px] font-medium text-slate-300"
+      {/* Main Directory Grid */}
+      <div className="container-editorial py-16 lg:py-20">
+        <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
+          <div className="lg:col-span-3 space-y-5">
+            <p className="text-sm leading-relaxed text-stonegrey">
+              Headquartered in Cuttack, Odisha since {COMPANY.foundedYear}. Engineering integrated IT infrastructure, self-service systems, displays, and enterprise software across India.
+            </p>
+            <p className="font-mono text-[11px] text-steel">
+              CIN {COMPANY.cin}
+            </p>
+            <div className="flex flex-wrap gap-x-4 gap-y-2 pt-2">
+              {SOCIAL_LINKS.map((social) => (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-mono text-[11px] uppercase tracking-[0.14em] text-stonegrey transition-colors hover:text-warm"
                 >
-                  <ShieldCheck className="h-3.5 w-3.5 text-electric-300" />
-                  {cert.code}
-                </span>
+                  {social.label}
+                </a>
               ))}
             </div>
           </div>
 
-          {/* Quick Links */}
           <div className="lg:col-span-2">
-            <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-white">
-              Company
-            </h3>
+            <h3 className="label-mono text-steel">Navigation</h3>
             <ul className="mt-5 space-y-2.5 text-sm">
-              {FOOTER_QUICK_LINKS.map((link) => (
+              {FOOTER_COMPANY_LINKS.map((link) => (
                 <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-slate-400 transition-colors hover:text-white"
-                  >
+                  <Link href={link.href} className="text-stonegrey transition-colors hover:text-warm">
                     {link.label}
                   </Link>
                 </li>
@@ -62,17 +72,14 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Services */}
           <div className="lg:col-span-2">
-            <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-white">
-              Services
-            </h3>
+            <h3 className="label-mono text-steel">Services</h3>
             <ul className="mt-5 space-y-2.5 text-sm">
-              {SERVICES.slice(0, 7).map((service) => (
+              {SERVICES.map((service) => (
                 <li key={service.slug}>
                   <Link
                     href={`/services/${service.slug}`}
-                    className="text-slate-400 transition-colors hover:text-white"
+                    className="text-stonegrey transition-colors hover:text-warm"
                   >
                     {service.shortTitle}
                   </Link>
@@ -81,17 +88,14 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Products */}
           <div className="lg:col-span-2">
-            <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-white">
-              Products
-            </h3>
+            <h3 className="label-mono text-steel">Products</h3>
             <ul className="mt-5 space-y-2.5 text-sm">
-              {PRODUCTS.slice(0, 7).map((product) => (
+              {PRODUCTS.slice(0, 8).map((product) => (
                 <li key={product.slug}>
                   <Link
                     href={`/products/${product.slug}`}
-                    className="text-slate-400 transition-colors hover:text-white"
+                    className="text-stonegrey transition-colors hover:text-warm"
                   >
                     {product.name}
                   </Link>
@@ -100,66 +104,58 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Contact */}
-          <div className="lg:col-span-2">
-            <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-white">
-              Corporate HQ
-            </h3>
-            <ul className="mt-5 space-y-3.5 text-sm">
-              <li className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-electric-300" />
-                <span className="leading-relaxed text-slate-400">
-                  {COMPANY.headquarters}
+          <div className="lg:col-span-3 space-y-4">
+            <h3 className="label-mono text-steel">Headquarters</h3>
+            <p className="text-sm leading-relaxed text-stonegrey">
+              {COMPANY.headquarters}
+            </p>
+            <div className="space-y-1.5 text-sm">
+              <p>
+                <a
+                  href={`tel:${COMPANY.phone.replace(/[^+\d]/g, "")}`}
+                  className="text-warm hover:text-steel-accent transition-colors"
+                >
+                  {COMPANY.phone}
+                </a>
+                <span className="ml-2 text-xs text-steel">
+                  / Toll-Free {COMPANY.tollFree}
                 </span>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-electric-300" />
-                <div className="flex flex-col space-y-1">
-                  <a
-                    href={`tel:${COMPANY.phone.replace(/[^+\d]/g, "")}`}
-                    className="text-slate-300 hover:text-white transition-colors"
-                  >
-                    {COMPANY.phone}
-                  </a>
-                  <a
-                    href={`tel:${COMPANY.tollFree}`}
-                    className="text-xs text-slate-400 hover:text-white transition-colors"
-                  >
-                    Toll-Free: {COMPANY.tollFree}
-                  </a>
-                </div>
-              </li>
-              <li className="flex items-center gap-2.5">
-                <Mail className="h-4 w-4 shrink-0 text-electric-300" />
+              </p>
+              <p>
                 <a
                   href={`mailto:${COMPANY.email}`}
-                  className="truncate text-slate-300 hover:text-white transition-colors"
+                  className="text-warm hover:text-steel-accent transition-colors"
                 >
                   {COMPANY.email}
                 </a>
-              </li>
-            </ul>
-            <p className="mt-5 text-[11px] leading-relaxed text-slate-500">
-              Official social profiles can be linked here once verified handles are confirmed.
-            </p>
+              </p>
+            </div>
+            <div className="pt-3 flex flex-wrap gap-2">
+              {CERTIFICATIONS.map((c) => (
+                <span
+                  key={c.code}
+                  className="border border-white/12 px-2 py-1 font-mono text-[10px] text-stonegrey"
+                >
+                  {c.code}
+                </span>
+              ))}
+            </div>
           </div>
         </div>
       </div>
 
-      {/* Bottom Legal Bar */}
-      <div className="relative z-10 border-t border-white/10 bg-navy-950/60">
-        <div className="container-wide flex flex-col items-center justify-between gap-4 py-6 text-xs text-slate-500 sm:flex-row">
-          <p>
-            © {currentYear} {COMPANY.legalName}. All rights reserved.
-          </p>
-          <div className="flex flex-wrap items-center gap-5">
-            <Link href="/investors" className="hover:text-slate-300 transition-colors">
+      {/* Bottom Hairline */}
+      <div className="border-t border-white/10">
+        <div className="container-editorial flex flex-col items-start justify-between gap-4 py-6 text-xs text-steel sm:flex-row sm:items-center">
+          <p>© {year} {COMPANY.legalName}. All rights reserved.</p>
+          <div className="flex flex-wrap gap-6">
+            <Link href="/investors" className="hover:text-warm transition-colors">
               Investor Relations
             </Link>
-            <Link href="/privacy-policy" className="hover:text-slate-300 transition-colors">
+            <Link href="/privacy-policy" className="hover:text-warm transition-colors">
               Privacy Policy
             </Link>
-            <Link href="/terms-and-conditions" className="hover:text-slate-300 transition-colors">
+            <Link href="/terms-and-conditions" className="hover:text-warm transition-colors">
               Terms & Conditions
             </Link>
           </div>

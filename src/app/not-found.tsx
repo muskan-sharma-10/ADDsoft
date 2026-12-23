@@ -4,21 +4,21 @@ import { ArrowLeft } from "lucide-react";
 
 export default function NotFound() {
   return (
-    <section className="flex min-h-[75vh] items-center justify-center bg-navy px-6 py-32 text-center text-white">
-      <div className="max-w-lg">
-        <p className="font-mono text-sm font-semibold text-electric-300">404</p>
-        <h1 className="mt-3 font-display text-4xl font-bold sm:text-5xl">
-          Page Not Found
+    <section className="flex min-h-[75vh] items-center justify-center bg-charcoal px-6 py-32 text-warm">
+      <div className="max-w-lg text-center">
+        <p className="label-mono text-steel-accent">404</p>
+        <h1 className="mt-4 font-display text-5xl font-light tracking-[-0.035em] sm:text-6xl">
+          Page not found.
         </h1>
-        <p className="mt-4 text-base text-slate-300">
-          The page you&apos;re looking for may have moved or no longer exists.
+        <p className="mt-4 text-sm text-stonegrey">
+          The page you requested may have moved or does not exist.
         </p>
         <Link
           href="/"
-          className="mt-8 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-navy hover:bg-electric-50 transition-colors"
+          className="mt-9 inline-flex items-center gap-2 border border-white/25 px-7 py-3.5 font-mono text-[11px] uppercase tracking-[0.2em] text-warm transition-colors hover:bg-warm hover:text-charcoal"
         >
-          <ArrowLeft className="h-4 w-4" />
-          Back to Home
+          <ArrowLeft className="h-3.5 w-3.5" />
+          Return Home
         </Link>
       </div>
     </section>

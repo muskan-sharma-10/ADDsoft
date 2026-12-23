@@ -12,8 +12,20 @@ export interface CertificationItem {
   iconName: "shield" | "leaf" | "server" | "lock";
 }
 
+export interface ClientLogo {
+  name: string;
+  src: string;
+  sector: string;
+}
+
+export interface SocialLink {
+  label: string;
+  href: string;
+}
+
 export interface ServiceItem {
   slug: string;
+  index: string;
   title: string;
   shortTitle: string;
   category: string;
@@ -44,21 +56,19 @@ export type ProductCategory =
 export interface ProductSpec {
   label: string;
   value: string;
-  verified: boolean;
 }
 
 export interface ProductItem {
   slug: string;
+  index: string;
   name: string;
   modelCode?: string;
   category: ProductCategory;
   featured: boolean;
-  layoutVariant?: "hero" | "wide" | "tall" | "standard";
   tagline: string;
   shortDescription: string;
   overview: string;
   image: string;
-  imageNote?: string;
   features: string[];
   applications: string[];
   benefits: string[];
@@ -68,6 +78,7 @@ export interface ProductItem {
 
 export interface IndustryItem {
   id: string;
+  index: string;
   name: string;
   shortName: string;
   iconName:
@@ -79,21 +90,20 @@ export interface IndustryItem {
     | "building"
     | "utensils";
   summary: string;
-  verifiedContext: string;
+  context: string;
   solutions: string[];
   image: string;
   featuredProducts: string[];
 }
 
-export interface CaseStudyItem {
+export interface ApplicationStory {
   slug: string;
+  index: string;
   title: string;
-  industry: string;
-  isPlaceholder: boolean;
-  statusLabel: string;
-  challenge: string;
-  solution: string;
-  outcome: string;
+  sector: string;
+  context: string;
+  architecture: string;
+  deploymentNote: string;
   image: string;
   tags: string[];
 }
@@ -118,20 +128,11 @@ export interface InvestorDocumentCategory {
   title: string;
   description: string;
   periodNote: string;
-  hrefNote: string;
+  href: string;
 }
 
 export interface NavItem {
   label: string;
   href: string;
-  megaMenu?: "services" | "products";
-}
-
-export interface ContactPayload {
-  fullName: string;
-  email: string;
-  phone: string;
-  companyName: string;
-  interest: string;
-  message: string;
+  dropdown?: "company" | "capabilities" | "products";
 }

@@ -1,15 +1,15 @@
 import React from "react";
 import Link from "next/link";
-import { ArrowRight, Download, Headphones, Mail, Phone, Wrench } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { buildMetadata } from "@/lib/seo";
-import { COMPANY } from "@/data/company";
+import { COMPANY, FAQS } from "@/data/company";
 import { PageHeader } from "@/components/layout/PageHeader";
-import { FaqSection } from "@/components/home/FaqSection";
+import { ContactExperienceSection } from "@/components/home/ContactExperienceSection";
 
 export const metadata = buildMetadata({
   title: "Support",
   description:
-    "Reach ADDsoft Technologies customer support, toll-free helpline, technical assistance, and software/driver resources.",
+    "Customer care, toll-free helpline, AMC assistance, and frequently asked questions for ADDsoft Technologies hardware and software systems.",
   path: "/support",
 });
 
@@ -17,110 +17,69 @@ export default function SupportPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Customer Support"
-        title="Dedicated Assistance for Hardware & Software Systems"
-        description="Connect with our support specialists for troubleshooting, AMC service requests, product documentation, and driver/software guidance."
+        eyebrow="Support"
+        title="Lifecycle assistance across India."
+        description="Dedicated customer care, preventive maintenance, and field support spanning our 10-city office network."
         breadcrumbs={[{ label: "Support" }]}
       />
 
-      <section className="bg-white py-20 lg:py-24">
-        <div className="container-wide">
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-            <div className="rounded-3xl border border-slate-200/85 bg-cloud/50 p-7 shadow-soft">
-              <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-navy text-electric-300">
-                <Phone className="h-5 w-5" />
-              </span>
-              <h2 className="mt-5 font-display text-xl font-bold text-navy">
-                Toll-Free & Direct Line
-              </h2>
-              <p className="mt-2 text-sm text-ink-muted">
-                Reach our Cuttack corporate desk and customer care line directly.
+      <section className="bg-warm py-20 lg:py-24 border-b border-charcoal/10">
+        <div className="container-editorial">
+          <div className="grid grid-cols-1 gap-10 md:grid-cols-3">
+            <div className="border-t border-charcoal/15 pt-6">
+              <p className="label-mono text-steel">Toll-Free & Direct</p>
+              <p className="mt-3 font-display text-2xl font-light text-charcoal">
+                <a href={`tel:${COMPANY.tollFree}`}>{COMPANY.tollFree}</a>
               </p>
-              <div className="mt-5 space-y-1.5 text-sm font-semibold text-navy">
-                <p>
-                  <a href={`tel:${COMPANY.tollFree}`} className="hover:text-electric-600">
-                    Toll-Free: {COMPANY.tollFree}
-                  </a>
-                </p>
-                <p>
-                  <a
-                    href={`tel:${COMPANY.phone.replace(/[^+\d]/g, "")}`}
-                    className="hover:text-electric-600"
-                  >
-                    {COMPANY.phone}
-                  </a>
-                </p>
-              </div>
+              <p className="mt-1 text-sm text-steel-dark">
+                <a href={`tel:${COMPANY.phone.replace(/[^+\d]/g, "")}`}>{COMPANY.phone}</a>
+              </p>
             </div>
-
-            <div className="rounded-3xl border border-slate-200/85 bg-cloud/50 p-7 shadow-soft">
-              <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-navy text-electric-300">
-                <Mail className="h-5 w-5" />
-              </span>
-              <h2 className="mt-5 font-display text-xl font-bold text-navy">
-                Email Support Desk
-              </h2>
-              <p className="mt-2 text-sm text-ink-muted">
-                Include your product model, site location, and issue summary for faster routing.
-              </p>
-              <p className="mt-5 text-sm font-semibold text-electric-600">
-                <a href={`mailto:${COMPANY.email}`} className="hover:underline">
+            <div className="border-t border-charcoal/15 pt-6">
+              <p className="label-mono text-steel">Email Desk</p>
+              <p className="mt-3 font-display text-2xl font-light text-charcoal">
+                <a href={`mailto:${COMPANY.email}`} className="hover:underline underline-offset-4">
                   {COMPANY.email}
                 </a>
               </p>
+              <p className="mt-1 text-xs text-steel-dark">
+                Include model code and site city for faster routing.
+              </p>
             </div>
-
-            <div className="rounded-3xl border border-slate-200/85 bg-cloud/50 p-7 shadow-soft">
-              <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-navy text-electric-300">
-                <Download className="h-5 w-5" />
-              </span>
-              <h2 className="mt-5 font-display text-xl font-bold text-navy">
-                Drivers & Documentation
-              </h2>
-              <p className="mt-2 text-sm text-ink-muted">
-                Official driver packages and manuals can be hosted directly here or requested via our support desk.
+            <div className="border-t border-charcoal/15 pt-6">
+              <p className="label-mono text-steel">AMC & Field Service</p>
+              <p className="mt-3 text-sm leading-relaxed text-steel-dark">
+                Preventive maintenance coverage for kiosks, LED video walls, ATVMs, signage players, and enterprise infrastructure.
               </p>
               <Link
-                href="/contact?interest=General%20Corporate%20Enquiry"
-                className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-electric-600 hover:text-navy"
+                href="/contact"
+                className="editorial-link mt-4 font-mono text-[11px] uppercase tracking-[0.2em] text-charcoal"
               >
-                Request Documentation
-                <ArrowRight className="h-4 w-4" />
+                Open Request <ArrowUpRight className="h-3.5 w-3.5" />
               </Link>
             </div>
           </div>
 
-          <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
-            <div className="rounded-3xl bg-navy p-8 text-white">
-              <Wrench className="h-6 w-6 text-electric-300" />
-              <h3 className="mt-4 font-display text-2xl font-bold">
-                Preventive Maintenance & AMC
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-300">
-                Keep self-service kiosks, ATVMs, signage players, LED walls, and enterprise IT infrastructure running reliably through structured maintenance coverage supported across our 10-city branch network.
-              </p>
-            </div>
-            <div className="rounded-3xl border border-slate-200 bg-cloud/40 p-8">
-              <Headphones className="h-6 w-6 text-electric-600" />
-              <h3 className="mt-4 font-display text-2xl font-bold text-navy">
-                Open a Service Request
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-ink-muted">
-                Use our structured enquiry form to share hardware serial details, branch location, or software assistance requirements.
-              </p>
-              <Link
-                href="/contact"
-                className="mt-6 inline-flex items-center gap-2 rounded-full bg-navy px-6 py-2.5 text-sm font-semibold text-white hover:bg-electric-600 transition-colors"
-              >
-                Go to Contact Form
-                <ArrowRight className="h-4 w-4" />
-              </Link>
+          <div className="mt-20 border-t border-charcoal/15 pt-12">
+            <p className="label-mono text-steel">Common Questions</p>
+            <div className="mt-8 divide-y divide-charcoal/12 border-y border-charcoal/12">
+              {FAQS.map((faq) => (
+                <div key={faq.question} className="grid grid-cols-1 gap-4 py-7 lg:grid-cols-12">
+                  <p className="lg:col-span-2 label-mono text-steel">{faq.category}</p>
+                  <h2 className="lg:col-span-4 font-display text-xl font-light text-charcoal">
+                    {faq.question}
+                  </h2>
+                  <p className="lg:col-span-6 text-sm leading-relaxed text-steel-dark">
+                    {faq.answer}
+                  </p>
+                </div>
+              ))}
             </div>
           </div>
         </div>
       </section>
 
-      <FaqSection />
+      <ContactExperienceSection />
     </>
   );
 }

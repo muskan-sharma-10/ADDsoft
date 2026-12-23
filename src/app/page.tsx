@@ -1,40 +1,36 @@
 import React from "react";
 import { buildMetadata } from "@/lib/seo";
-import { HeroSection } from "@/components/home/HeroSection";
-import { ImpactSection } from "@/components/home/ImpactSection";
-import { AboutSection } from "@/components/home/AboutSection";
-import { ExpertiseSection } from "@/components/home/ExpertiseSection";
-import { FeaturedProductsSection } from "@/components/home/FeaturedProductsSection";
+import { HeroVideoSection } from "@/components/home/HeroVideoSection";
+import { BrandStatementSection } from "@/components/home/BrandStatementSection";
+import { CapabilitiesSection } from "@/components/home/CapabilitiesSection";
+import { ProductGallerySection } from "@/components/home/ProductGallerySection";
+import { CinematicInterludeSection } from "@/components/home/CinematicInterludeSection";
+import { HeritageSection } from "@/components/home/HeritageSection";
 import { IndustriesSection } from "@/components/home/IndustriesSection";
-import { WhyChooseSection } from "@/components/home/WhyChooseSection";
-import { CaseStudiesSection } from "@/components/home/CaseStudiesSection";
-import { ClientsSection } from "@/components/home/ClientsSection";
-import { CertificationsSection } from "@/components/home/CertificationsSection";
-import { FaqSection } from "@/components/home/FaqSection";
-import { ContactCtaSection } from "@/components/home/ContactCtaSection";
+import { ClientsTrustSection } from "@/components/home/ClientsTrustSection";
+import { ApplicationsSection } from "@/components/home/ApplicationsSection";
+import { ContactExperienceSection } from "@/components/home/ContactExperienceSection";
 
 export const metadata = buildMetadata({
-  title: "ADDsoft Technologies — Technology That Connects. Innovation That Transforms.",
+  title: "ADDsoft Technologies — Engineering the Future of Connected Technology",
   description:
-    "ADDsoft Technologies Limited delivers IT infrastructure, enterprise software, self-service kiosks, AT-Signage digital displays, LED video walls, vending automation, IoT solutions, and in-house hardware manufacturing across India.",
+    "ADDsoft Technologies Limited engineers self-service kiosks, fine-pitch LED video walls, AT-Signage displays, enterprise software, and precision steel enclosures across India since 2005.",
   path: "/",
 });
 
 export default function HomePage() {
   return (
     <>
-      <HeroSection />
-      <ImpactSection />
-      <AboutSection />
-      <ExpertiseSection />
-      <FeaturedProductsSection />
+      <HeroVideoSection />
+      <BrandStatementSection />
+      <CapabilitiesSection />
+      <ProductGallerySection />
+      <CinematicInterludeSection />
+      <HeritageSection />
       <IndustriesSection />
-      <WhyChooseSection />
-      <CaseStudiesSection />
-      <ClientsSection />
-      <CertificationsSection />
-      <FaqSection />
-      <ContactCtaSection />
+      <ClientsTrustSection />
+      <ApplicationsSection />
+      <ContactExperienceSection />
     </>
   );
 }

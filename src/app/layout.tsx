@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import { Inter, Manrope, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { MotionProvider } from "@/components/layout/MotionProvider";
+import { CustomCursor } from "@/components/ui/CustomCursor";
 import { SITE_URL, SITE_NAME } from "@/lib/seo";
 
 const inter = Inter({
@@ -12,21 +13,28 @@ const inter = Inter({
   display: "swap",
 });
 
-const plusJakarta = Plus_Jakarta_Sans({
+const manrope = Manrope({
   subsets: ["latin"],
-  variable: "--font-plus-jakarta",
-  weight: ["500", "600", "700", "800"],
+  variable: "--font-manrope",
+  weight: ["300", "400", "500", "600", "700"],
+  display: "swap",
+});
+
+const ibmMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  variable: "--font-ibm-mono",
+  weight: ["400", "500"],
   display: "swap",
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${SITE_NAME} — Enterprise IT, Smart Kiosks & Digital Solutions`,
-    template: "%s | ADDsoft Technologies",
+    default: `${SITE_NAME} — Engineering the Future of Connected Technology`,
+    template: "%s — ADDsoft Technologies",
   },
   description:
-    "ADDsoft Technologies Limited delivers IT infrastructure, enterprise software, self-service kiosks, digital signage, LED video walls, IoT systems, and in-house hardware manufacturing across India.",
+    "ADDsoft Technologies Limited engineers self-service kiosks, LED video walls, digital signage, enterprise software, and precision steel enclosures from Cuttack, Odisha across India since 2005.",
 };
 
 export default function RootLayout({
@@ -35,9 +43,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${plusJakarta.variable}`}>
-      <body className="flex min-h-screen flex-col bg-white text-ink">
+    <html
+      lang="en"
+      className={`${inter.variable} ${manrope.variable} ${ibmMono.variable}`}
+    >
+      <body className="flex min-h-screen flex-col bg-warm text-charcoal">
         <MotionProvider>
+          <CustomCursor />
           <Header />
           <main className="flex-1">{children}</main>
           <Footer />

@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { ChevronRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 interface Breadcrumb {
   label: string;
@@ -23,42 +23,42 @@ export function PageHeader({
   children,
 }: PageHeaderProps) {
   return (
-    <section className="relative overflow-hidden bg-navy pt-32 pb-20 lg:pt-40 lg:pb-24">
-      <div className="pointer-events-none absolute inset-0 surface-grid-dark opacity-70" />
-      <div className="pointer-events-none absolute -top-24 right-[-10%] h-[420px] w-[420px] rounded-full bg-electric/20 blur-[120px]" />
-      <div className="pointer-events-none absolute -bottom-24 left-[-8%] h-[320px] w-[320px] rounded-full bg-violet/20 blur-[110px]" />
-
-      <div className="container-wide relative z-10">
-        <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-1.5 text-xs font-medium text-slate-400">
-          <Link href="/" className="transition-colors hover:text-white">
+    <section className="relative bg-charcoal pt-32 pb-20 lg:pt-44 lg:pb-28 border-b border-white/10">
+      <div className="container-editorial">
+        <nav
+          aria-label="Breadcrumb"
+          className="mb-10 flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-steel"
+        >
+          <Link href="/" className="transition-colors hover:text-warm">
             Home
           </Link>
           {breadcrumbs.map((crumb) => (
-            <span key={crumb.label} className="inline-flex items-center gap-1.5">
-              <ChevronRight className="h-3.5 w-3.5 text-slate-500" />
+            <span key={crumb.label} className="inline-flex items-center gap-2">
+              <ArrowRight className="h-3 w-3 opacity-50" />
               {crumb.href ? (
-                <Link href={crumb.href} className="transition-colors hover:text-white">
+                <Link href={crumb.href} className="transition-colors hover:text-warm">
                   {crumb.label}
                 </Link>
               ) : (
-                <span className="text-electric-300">{crumb.label}</span>
+                <span className="text-warm/85">{crumb.label}</span>
               )}
             </span>
           ))}
         </nav>
 
-        <div className="max-w-3xl">
-          <p className="mb-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-electric-300">
-            <span className="h-px w-6 bg-electric-400" />
-            {eyebrow}
-          </p>
-          <h1 className="font-display text-4xl font-bold tracking-[-0.03em] text-white sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08] text-balance">
-            {title}
-          </h1>
-          <p className="mt-5 text-base leading-relaxed text-slate-300 sm:text-lg">
-            {description}
-          </p>
-          {children && <div className="mt-8">{children}</div>}
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-8">
+            <p className="label-mono text-steel-accent">{eyebrow}</p>
+            <h1 className="mt-5 font-display text-4xl font-light leading-[1.04] tracking-[-0.035em] text-warm sm:text-5xl lg:text-6xl xl:text-[4.25rem] text-balance">
+              {title}
+            </h1>
+          </div>
+          <div className="lg:col-span-4">
+            <p className="text-base leading-relaxed text-stonegrey">
+              {description}
+            </p>
+            {children && <div className="mt-6">{children}</div>}
+          </div>
         </div>
       </div>
     </section>

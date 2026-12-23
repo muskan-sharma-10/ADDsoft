@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { SERVICES, getServiceBySlug } from "@/data/services";
 import { buildMetadata } from "@/lib/seo";
 import { ServiceDetailView } from "@/components/services/ServiceDetailView";
-import { ContactCtaSection } from "@/components/home/ContactCtaSection";
+import { ContactExperienceSection } from "@/components/home/ContactExperienceSection";
 
 interface ServicePageProps {
   params: { slug: string };
@@ -31,7 +31,7 @@ export default function ServiceDetailPage({ params }: ServicePageProps) {
   return (
     <>
       <ServiceDetailView service={service} />
-      <ContactCtaSection />
+      <ContactExperienceSection />
     </>
   );
 }

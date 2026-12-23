@@ -1,20 +1,20 @@
 import type {
   CertificationItem,
+  ClientLogo,
   FaqItem,
   InvestorDocumentCategory,
   OfficeLocation,
+  SocialLink,
 } from "@/types";
 
 export const COMPANY = {
   legalName: "ADDsoft Technologies Limited",
-  shortName: "ADDsoft Technologies",
-  tagline: "Technology That Connects. Innovation That Transforms.",
+  shortName: "ADDsoft",
   foundedYear: 2005,
   cin: "U72200OR2005PLC008408",
   email: "addsoft@addsofttech.com",
   phone: "+91-0671 3541001",
   tollFree: "18008891980",
-  // WhatsApp number is not publicly verified on addsofttech.com; configure NEXT_PUBLIC_WHATSAPP_NUMBER to enable floating button.
   whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "",
   website: "https://www.addsofttech.com",
   headquarters:
@@ -24,61 +24,70 @@ export const COMPANY = {
   mission:
     "To create interactive, value-driven solutions that address distinct business challenges by blending creativity with advanced technology—combining strategic thinking with people, processes, and engineering to maximize productivity and long-term value.",
   aboutSummary:
-    "Established in 2005 and headquartered in Cuttack, Odisha, ADDsoft Technologies Limited blends deep business process understanding with emerging technology platforms and full-scale in-house hardware manufacturing. From self-service kiosks and LED display systems to enterprise software, IoT roadmaps, and agile IT infrastructure, we deliver integrated, scalable solutions across India.",
+    "Established in 2005 and headquartered in Cuttack, Odisha, ADDsoft Technologies Limited unites software engineering, IT infrastructure services, and full-scale in-house hardware manufacturing. We design, fabricate, and deploy self-service kiosks, commercial LED video walls, digital signage ecosystems, and enterprise software platforms across India.",
   procurementChannels: [
     {
-      name: "Indian Railways (Ministry of Railways)",
-      note: "Verified public-sector domain serving railway crew management, ticketing, and passenger information systems.",
+      name: "Indian Railways",
+      detail: "Ministry of Railways — crew management, ticketing & passenger display infrastructure",
     },
     {
-      name: "GeM (Government e-Marketplace)",
-      note: "Verified government procurement channel for IT hardware, self-service kiosks, and display deployments.",
+      name: "GeM",
+      detail: "Government e-Marketplace — verified institutional procurement channel",
     },
     {
       name: "IREPS",
-      note: "Indian Railways E-Procurement System channel for railway automation and specialized hardware supply.",
+      detail: "Indian Railways E-Procurement System — specialized transit hardware supply",
     },
   ],
 };
 
-export const IMPACT_METRICS = [
-  {
-    label: "Established",
-    value: "2005",
-    detail: "Over two decades of IT, software & hardware engineering heritage",
-    isVerified: true,
-    numericCount: null as number | null,
-    suffix: "",
-  },
-  {
-    label: "Pan-India Offices",
-    value: "10",
-    detail: "Corporate HQ in Cuttack plus 9 regional branch offices across India",
-    isVerified: true,
-    numericCount: 10,
-    suffix: "",
-  },
-  {
-    label: "ISO Certifications",
-    value: "4",
-    detail: "Quality, Environment, IT Service & Information Security standards",
-    isVerified: true,
-    numericCount: 4,
-    suffix: "",
-  },
-  {
-    label: "Projects Delivered",
-    value: "TBD",
-    detail: "Verified project count to be added from official company records",
-    isVerified: false,
-    numericCount: null as number | null,
-    suffix: "",
-  },
+export const SOCIAL_LINKS: SocialLink[] = [
+  { label: "LinkedIn", href: "https://www.linkedin.com/company/addsofttechnologies/" },
+  { label: "X / Twitter", href: "https://twitter.com/AddsoftPvtLtd" },
+  { label: "Facebook", href: "https://www.facebook.com/adminaddsoft" },
+  { label: "YouTube", href: "https://www.youtube.com/channel/UCWwBWedSubfY48sVID0EQKQ" },
+];
+
+/**
+ * Genuine verified client logos sourced directly from https://www.addsofttech.com/clients.html
+ */
+export const CLIENT_LOGOS: ClientLogo[] = [
+  { name: "Tata Steel", src: "/assets/clients/tatasteel.jpg", sector: "Manufacturing" },
+  { name: "NALCO", src: "/assets/clients/nalco-02.png", sector: "PSU / Metals" },
+  { name: "IndianOil", src: "/assets/clients/indianoil.jpg", sector: "Energy" },
+  { name: "State Bank of India", src: "/assets/clients/sbi-04.png", sector: "Banking" },
+  { name: "Larsen & Toubro", src: "/assets/clients/landt-05.png", sector: "Engineering" },
+  { name: "Godrej", src: "/assets/clients/godrej.jpg", sector: "Enterprise" },
+  { name: "AIIMS", src: "/assets/clients/aiims.jpg", sector: "Healthcare" },
+  { name: "Panasonic", src: "/assets/clients/panasonic.jpg", sector: "Electronics" },
+  { name: "HPCL", src: "/assets/clients/hpcl.jpg", sector: "Energy" },
+  { name: "Vedanta", src: "/assets/clients/vedanta-18.png", sector: "Metals & Mining" },
+  { name: "Michelin", src: "/assets/clients/michelin.jpg", sector: "Manufacturing" },
+  { name: "ITC", src: "/assets/clients/ITC.jpg", sector: "Consumer Goods" },
+  { name: "BEML", src: "/assets/clients/beml.jpg", sector: "Defense / Rail" },
+  { name: "Dalmia Bharat", src: "/assets/clients/dalmia.jpg", sector: "Manufacturing" },
+  { name: "IFFCO", src: "/assets/clients/iffco-10.png", sector: "Industrial" },
+  { name: "BSNL", src: "/assets/clients/bsnl-01.png", sector: "Telecom" },
+  { name: "Apollo Hospitals", src: "/assets/clients/apollo-16.png", sector: "Healthcare" },
+  { name: "Marico", src: "/assets/clients/marico.jpg", sector: "Consumer Goods" },
+  { name: "OPTCL", src: "/assets/clients/optcl-09.png", sector: "Power Grid" },
+  { name: "OCAC", src: "/assets/clients/ocac-17.png", sector: "Government IT" },
+  { name: "Paradip Port Trust", src: "/assets/clients/ppt-06.png", sector: "Ports & Logistics" },
+  { name: "Uflex", src: "/assets/clients/uflex.png", sector: "Packaging" },
+  { name: "Huntsman", src: "/assets/clients/huntsman.png", sector: "Chemicals" },
+  { name: "Alembic", src: "/assets/clients/alembic.jpg", sector: "Pharmaceuticals" },
+];
+
+export const HERITAGE_FACTS = [
+  { label: "Established", value: "2005", detail: "Cuttack, Odisha — registered public limited company" },
+  { label: "Regional Presence", value: "10 Cities", detail: "Headquarters plus nine branch offices across India" },
+  { label: "Certified Standards", value: "4 ISO", detail: "Quality, environment, IT service & information security" },
+  { label: "Core Discipline", value: "End-to-End", detail: "In-house steel fabrication, software & deployment" },
 ];
 
 export const OFFICES: OfficeLocation[] = [
   {
-    city: "Cuttack (HQ)",
+    city: "Cuttack",
     label: "Corporate & Registered Office",
     address:
       "Plot No: 647/2219, At: Nuapatna, Telengapentha, Cuttack - 754001, Odisha, India",
@@ -86,54 +95,54 @@ export const OFFICES: OfficeLocation[] = [
   },
   {
     city: "Mumbai",
-    label: "Regional Branch Office",
+    label: "Regional Office",
     address:
       "Office No. 304, Omega Business Park, 3rd Floor, Road No-33, Wagle Industrial Estate, MIDC, Thane (West), Maharashtra - 400604",
   },
   {
     city: "New Delhi",
-    label: "Regional Branch Office",
+    label: "Regional Office",
     address:
       "A-85 (Second Floor), DDA Shed, Okhla Industrial Area, Phase 2, New Delhi - 110020",
   },
   {
     city: "Bengaluru",
-    label: "Regional Branch Office",
+    label: "Regional Office",
     address:
       "103, 2nd Main Road, Banashankari 3rd Stage, 3rd Phase, Bangalore - 560085, Karnataka",
   },
   {
     city: "Pune",
-    label: "Regional Branch Office",
+    label: "Regional Office",
     address:
       "Office No. A-102 & B-104, Gera Imperium Oasis, Finolex Chowk, Pimpri, Pune - 411018, Maharashtra",
   },
   {
     city: "Chennai",
-    label: "Regional Branch Office",
+    label: "Regional Office",
     address:
       "Old No. 602 / New No. 442, Anna Salai, Parsn Manere, B-Wing, Flat No. 6, 7th Floor, Thousand Lights, Chennai - 600006",
   },
   {
     city: "Hyderabad",
-    label: "Regional Branch Office",
+    label: "Regional Office",
     address:
       "1003 & 1004, First Floor, Emerald House, Door No. 1-7-264, S.D. Road, Secunderabad - 500003",
   },
   {
     city: "Kolkata",
-    label: "Regional Branch Office",
+    label: "Regional Office",
     address: "34A, Metcalfe Street, 3rd Floor, Kolkata - 700013",
   },
   {
     city: "Ahmedabad",
-    label: "Regional Branch Office",
+    label: "Regional Office",
     address:
       "Office No: A-408, Money Plant High Street, Jagatpur Road, SG Highway, Nr. BSNL Office, Gota, Ahmedabad, Gujarat - 382470",
   },
   {
     city: "Visakhapatnam",
-    label: "Regional Branch Office",
+    label: "Regional Office",
     address:
       "Flat No: S-5, 2nd Floor, Classic Plaza, Near Saraswati Park, Dabagardens, Visakhapatnam, A.P. - 530020",
   },
@@ -149,53 +158,20 @@ export const CERTIFICATIONS: CertificationItem[] = [
   {
     code: "ISO 14001:2015",
     title: "Environmental Management System",
-    scope: "Responsible operational practices designed to minimize environmental impact across facilities.",
+    scope: "Structured environmental responsibility across manufacturing and operational facilities.",
     iconName: "leaf",
   },
   {
     code: "ISO/IEC 20000-1:2011",
     title: "IT Service Management System",
-    scope: "Structured IT service delivery, incident handling, and enterprise infrastructure support standards.",
+    scope: "Disciplined IT service delivery, incident management, and enterprise infrastructure support.",
     iconName: "server",
   },
   {
     code: "ISO/IEC 27001:2013",
     title: "Information Security Management",
-    scope: "Rigorous security controls protecting corporate systems, client environments, and data integrity.",
+    scope: "Verified security controls protecting corporate systems, client environments, and data integrity.",
     iconName: "lock",
-  },
-];
-
-export const WHY_CHOOSE_STRENGTHS = [
-  {
-    title: "End-to-End Engineering",
-    description:
-      "From industrial enclosure fabrication and powder coating to embedded software and enterprise applications, we manage product development comprehensively in-house.",
-  },
-  {
-    title: "Customized Solutions",
-    description:
-      "Every kiosk, signage network, vending system, and enterprise software rollout is tailored to client workflows, site conditions, and integration requirements.",
-  },
-  {
-    title: "Integrated Hardware + Software",
-    description:
-      "Our solutions combine durable steel hardware, peripherals, and remote management software into unified systems built for continuous public and industrial operation.",
-  },
-  {
-    title: "Certified Quality & Security",
-    description:
-      "Operations are aligned with ISO 9001:2015, ISO 14001:2015, ISO/IEC 20000-1:2011, and ISO/IEC 27001:2013 management frameworks.",
-  },
-  {
-    title: "Pan-India Implementation Footprint",
-    description:
-      "Headquartered in Cuttack with regional branch offices in 9 major Indian cities supporting enterprise, PSU, railway, and government deployments.",
-  },
-  {
-    title: "Lifecycle Support & AMC",
-    description:
-      "Dedicated support channels, toll-free customer assistance, software/driver resources, and proactive maintenance keep mission-critical systems running.",
   },
 ];
 
@@ -204,75 +180,69 @@ export const INVESTOR_CATEGORIES: InvestorDocumentCategory[] = [
     title: "Annual Reports",
     description: "Published corporate annual reports and performance disclosures for stakeholders.",
     periodNote: "FY 2020–21 through FY 2024–25",
-    hrefNote: "Document links pending direct PDF hosting from official investor portal",
+    href: "https://www.addsofttech.com/Annual-Report.html",
   },
   {
     title: "Financials & Annual Returns",
     description: "Audited financial statements and statutory annual return filings.",
-    periodNote: "Available per regulatory filing schedule",
-    hrefNote: "Document links pending direct PDF hosting from official investor portal",
+    periodNote: "Published per regulatory schedule",
+    href: "https://www.addsofttech.com/financials.html",
   },
   {
-    title: "Initial Public Offer (IPO) & DRHP",
-    description: "Draft Red Herring Prospectus (DRHP) and public issue disclosures.",
-    periodNote: "SME listing filings (NSE Emerge targeted per public disclosures)",
-    hrefNote: "Link official SEBI/exchange PDF filings prior to launch",
+    title: "Initial Public Offer (IPO)",
+    description: "Draft Red Herring Prospectus (DRHP) and public issue filings.",
+    periodNote: "Public issue disclosures",
+    href: "https://www.addsofttech.com/ipo.html",
   },
   {
     title: "Shareholding Pattern",
     description: "Shareholder category breakdowns and equity ownership records.",
     periodNote: "FY 2022–23 through FY 2024–25",
-    hrefNote: "Document links pending direct PDF hosting from official investor portal",
+    href: "https://www.addsofttech.com/shareholding-pattern.html",
   },
   {
-    title: "Corporate Governance & Policies",
+    title: "Corporate Policies",
     description: "Chartered documents, board policies, codes of conduct, and governance disclosures.",
-    periodNote: "Updated as mandated by applicable corporate regulations",
-    hrefNote: "Document links pending direct PDF hosting from official investor portal",
+    periodNote: "Official governance repository",
+    href: "https://www.addsofttech.com/polices.html",
   },
   {
     title: "Investor Grievances",
     description: "Dedicated compliance contact channel for shareholder queries and grievance redressal.",
-    periodNote: "Direct escalation via corporate office",
-    hrefNote: "Email: addsoft@addsofttech.com | Tel: +91-0671 3541001",
+    periodNote: "Direct corporate desk",
+    href: "mailto:addsoft@addsofttech.com",
   },
 ];
 
 export const FAQS: FaqItem[] = [
   {
-    category: "Products",
+    category: "Kiosks",
     question: "What types of self-service kiosks does ADDsoft Technologies manufacture?",
     answer:
-      "We design and manufacture Information Kiosks (including the ATINF model), Bill Payment Kiosks, Railway Crew Management System (CMS) and PNR Kiosks, Safety Training Kiosks (STK) and Group Training Systems (GTS), Restaurant Self-Ordering Kiosks, and BFSI kiosks including Passbook Printing Kiosks and UPI Coin Changers.",
+      "We design and manufacture Information Kiosks (ATINF), Bill Payment Kiosks, Railway Crew Management System (CMS) and PNR Kiosks, Safety Training Kiosks (STK / ASTK) and Group Training Systems (GTS), Restaurant Self-Ordering Kiosks, and BFSI kiosks including Passbook Printing Kiosks and UPI Coin Changers.",
   },
   {
     category: "Manufacturing",
-    question: "Can kiosks and enclosures be customized for specific industrial or public environments?",
+    question: "Are steel enclosures and hardware peripherals customized in-house?",
     answer:
-      "Yes. ADDsoft operates in-house manufacturing, prototyping, assembly, and quality control using superior-grade steel cabinets finished with specialized powder coatings. Enclosures, screen configurations, and integrated peripherals such as thermal printers, scanners, or breath analyzers are configured based on project requirements.",
+      "Yes. ADDsoft handles rapid industrial design, sheet-metal fabrication, specialized powder coating, electromechanical assembly, and quality inspection in-house—configuring screens, breath analyzers, thermal printers, scanners, or locker modules to exact site requirements.",
   },
   {
-    category: "Digital Signage",
-    question: "How is content managed across multi-location Digital Signage deployments?",
+    category: "Displays",
+    question: "How does AT-Signage manage multi-location displays?",
     answer:
-      "Our AT-Signage platform supports centralized, remote-controlled content distribution across distributed screens—enabling images, videos, scrollable tickers, and web/HTML layouts for digital notice boards, directories, wayfinders, dashboards, FIDS, and standees.",
-  },
-  {
-    category: "Services",
-    question: "Does ADDsoft provide both software development and IT infrastructure services?",
-    answer:
-      "Yes. Alongside hardware manufacturing, we provide IT Infrastructure Services (design, build, run, and agile management), Enterprise Application & Web Development, Web Hosting & Co-location, IoT roadmap consulting, End-User Computing support, and enterprise software including ERP, Payroll, and Warehouse Management systems.",
-  },
-  {
-    category: "Support",
-    question: "How can organizations reach ADDsoft for technical support or service requests?",
-    answer:
-      "You can contact our support team via our toll-free number 18008891980, corporate line +91-0671 3541001, or email addsoft@addsofttech.com. We also support clients across India through our regional branch offices in Mumbai, New Delhi, Bengaluru, Pune, Chennai, Hyderabad, Kolkata, Ahmedabad, and Visakhapatnam.",
+      "AT-Signage provides centralized, remote-controlled scheduling and content distribution across distributed locations—supporting video, imagery, scrollable tickers, HTML/web dashboards, digital notice boards, wayfinders, FIDS, and indoor/outdoor LED video walls.",
   },
   {
     category: "Procurement",
-    question: "Are ADDsoft products available for government and railway procurement?",
+    question: "Are ADDsoft products procured through government and railway channels?",
     answer:
-      "Yes. ADDsoft Technologies participates in government and institutional procurement through platforms including GeM (Government e-Marketplace) and IREPS (Indian Railways E-Procurement System), supporting Ministry of Railways and PSU requirements.",
+      "Yes. ADDsoft actively supplies government bodies, PSUs, defense, and the Ministry of Railways through GeM (Government e-Marketplace) and IREPS (Indian Railways E-Procurement System).",
+  },
+  {
+    category: "Support",
+    question: "How do clients reach ADDsoft for technical support or AMC?",
+    answer:
+      "Reach our support desk via toll-free 18008891980, corporate line +91-0671 3541001, or addsoft@addsofttech.com, backed by field teams across 10 cities in India.",
   },
 ];

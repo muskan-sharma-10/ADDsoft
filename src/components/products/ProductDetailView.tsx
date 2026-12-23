@@ -1,15 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import Image from "next/image";
-import {
-  ArrowLeft,
-  ArrowRight,
-  ArrowUpRight,
-  CheckCircle2,
-  Info,
-  Layers,
-  ShieldCheck,
-} from "lucide-react";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import type { ProductItem } from "@/types";
 import { getProductBySlug } from "@/data/products";
 
@@ -20,54 +11,44 @@ export function ProductDetailView({ product }: { product: ProductItem }) {
 
   return (
     <>
-      {/* Product Hero */}
-      <section className="relative overflow-hidden bg-navy pt-32 pb-20 lg:pt-36 lg:pb-24">
-        <div className="pointer-events-none absolute inset-0 surface-grid-dark opacity-70" />
-        <div className="pointer-events-none absolute -top-24 right-0 h-[420px] w-[420px] rounded-full bg-electric/20 blur-[120px]" />
-
-        <div className="container-wide relative z-10">
+      {/* Editorial Charcoal Product Hero */}
+      <section className="bg-charcoal pt-32 pb-20 lg:pt-40 lg:pb-24 text-warm border-b border-white/10">
+        <div className="container-editorial">
           <Link
             href="/products"
-            className="mb-8 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-slate-300 transition-colors hover:text-white"
+            className="mb-10 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-stonegrey hover:text-warm transition-colors"
           >
-            <ArrowLeft className="h-4 w-4" />
-            Back to Products
+            <ArrowLeft className="h-3.5 w-3.5" />
+            Product Archive
           </Link>
 
-          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-6">
-              <div className="flex flex-wrap items-center gap-2.5">
-                <span className="rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-semibold text-electric-200 backdrop-blur-md">
-                  {product.category}
-                </span>
-                {product.modelCode && (
-                  <span className="rounded-full border border-electric/30 bg-electric/20 px-3 py-1 font-mono text-xs font-semibold text-white">
-                    {product.modelCode}
-                  </span>
-                )}
-              </div>
-
-              <h1 className="mt-5 font-display text-4xl font-bold tracking-[-0.03em] text-white sm:text-5xl text-balance">
+              <p className="label-mono text-steel-accent">
+                {product.index} — {product.category}
+                {product.modelCode ? ` / ${product.modelCode}` : ""}
+              </p>
+              <h1 className="mt-4 font-display text-4xl font-light leading-[1.04] tracking-[-0.035em] text-warm sm:text-5xl lg:text-6xl">
                 {product.name}
               </h1>
-              <p className="mt-4 text-lg font-medium text-electric-200">
+              <p className="mt-5 text-lg font-light text-warm/85">
                 {product.tagline}
               </p>
-              <p className="mt-4 text-base leading-relaxed text-slate-300">
+              <p className="mt-5 max-w-xl text-sm leading-[1.75] text-stonegrey sm:text-[15px]">
                 {product.overview}
               </p>
 
-              <div className="mt-8 flex flex-wrap gap-3.5">
+              <div className="mt-9 flex flex-wrap gap-6">
                 <Link
                   href={`/contact?interest=${encodeURIComponent(product.name)}`}
-                  className="inline-flex items-center gap-2 rounded-full bg-brand-gradient px-7 py-3.5 text-sm font-semibold text-white shadow-glow transition-all hover:brightness-110"
+                  className="inline-flex items-center gap-2 border border-warm bg-warm px-7 py-3.5 font-mono text-[11px] uppercase tracking-[0.2em] text-charcoal transition-colors hover:bg-transparent hover:text-warm"
                 >
-                  Request a Quote
-                  <ArrowRight className="h-4 w-4" />
+                  Request Specification
+                  <ArrowUpRight className="h-3.5 w-3.5" />
                 </Link>
                 <Link
                   href="/support"
-                  className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/[0.06] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-white/12"
+                  className="editorial-link font-mono text-[11px] uppercase tracking-[0.2em] text-warm/75 hover:text-warm self-center"
                 >
                   Technical Support
                 </Link>
@@ -75,176 +56,119 @@ export function ProductDetailView({ product }: { product: ProductItem }) {
             </div>
 
             <div className="lg:col-span-6">
-              <div className="overflow-hidden rounded-3xl border border-white/15 bg-navy-800/50 p-2 shadow-elevated backdrop-blur-md">
-                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[20px] bg-navy-950">
-                  <Image
-                    src={product.image}
-                    alt={product.name}
-                    fill
-                    priority
-                    sizes="(max-width: 1024px) 100vw, 50vw"
-                    className="object-cover"
-                  />
-                </div>
+              <div className="aspect-[4/3] w-full overflow-hidden bg-charcoal-soft">
+                <img
+                  src={product.image}
+                  alt={product.name}
+                  className="h-full w-full object-cover photo-grade"
+                />
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Details Grid */}
-      <section className="bg-white py-20 lg:py-24">
-        <div className="container-wide">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-            {/* Key Features */}
-            <div className="lg:col-span-7 space-y-10">
+      {/* Details & Specifications Ledger */}
+      <section className="bg-warm py-24 lg:py-32">
+        <div className="container-editorial">
+          <div className="grid grid-cols-1 gap-16 lg:grid-cols-12">
+            <div className="lg:col-span-7 space-y-16">
               <div>
-                <h2 className="font-display text-2xl font-bold text-navy sm:text-3xl">
-                  Key Features
-                </h2>
-                <ul className="mt-5 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
-                  {product.features.map((feature) => (
-                    <li
-                      key={feature}
-                      className="flex items-start gap-3 rounded-2xl border border-slate-200/80 bg-cloud/50 p-4 text-sm text-navy/90"
+                <p className="label-mono text-steel">Specifications</p>
+                <div className="mt-6 border-t border-charcoal/15">
+                  {product.specifications.map((spec) => (
+                    <div
+                      key={spec.label}
+                      className="grid grid-cols-1 gap-2 border-b border-charcoal/12 py-5 sm:grid-cols-12 sm:gap-6"
                     >
-                      <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-electric" />
-                      <span>{feature}</span>
+                      <dt className="sm:col-span-4 font-mono text-[11px] uppercase tracking-[0.16em] text-steel">
+                        {spec.label}
+                      </dt>
+                      <dd className="sm:col-span-8 text-sm text-charcoal">
+                        {spec.value}
+                      </dd>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <p className="label-mono text-steel">Key Capabilities</p>
+                <ul className="mt-6 divide-y divide-charcoal/12 border-y border-charcoal/12">
+                  {product.features.map((f, idx) => (
+                    <li key={f} className="flex items-baseline gap-6 py-5 text-sm text-charcoal/90 sm:text-base">
+                      <span className="font-mono text-[11px] text-steel">0{idx + 1}</span>
+                      <span>{f}</span>
                     </li>
                   ))}
                 </ul>
-              </div>
-
-              {/* Technical Specifications */}
-              <div>
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h2 className="font-display text-2xl font-bold text-navy sm:text-3xl">
-                    Technical Specifications
-                  </h2>
-                  <span className="inline-flex items-center gap-1.5 text-xs text-ink-subtle">
-                    <Info className="h-3.5 w-3.5 text-electric" />
-                    Verified company details only
-                  </span>
-                </div>
-                <div className="mt-5 overflow-hidden rounded-2xl border border-slate-200/90">
-                  <table className="w-full text-left text-sm">
-                    <tbody className="divide-y divide-slate-200/80">
-                      {product.specifications.map((spec) => (
-                        <tr key={spec.label} className="bg-white hover:bg-cloud/40 transition-colors">
-                          <th className="w-2/5 px-5 py-4 font-semibold text-navy">
-                            {spec.label}
-                          </th>
-                          <td className="px-5 py-4 text-ink-muted">
-                            <span>{spec.value}</span>
-                            {!spec.verified && (
-                              <span className="ml-2 inline-block rounded-full bg-amber-50 border border-amber-200 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-amber-800">
-                                On Request
-                              </span>
-                            )}
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
               </div>
             </div>
 
-            {/* Sidebar: Applications + Benefits */}
-            <div className="space-y-6 lg:col-span-5">
-              <div className="rounded-3xl border border-slate-200/85 bg-cloud/60 p-7">
-                <div className="flex items-center gap-2.5 text-electric-600">
-                  <Layers className="h-5 w-5" />
-                  <h3 className="font-display text-lg font-bold text-navy">
-                    Applications
-                  </h3>
-                </div>
-                <ul className="mt-4 space-y-3">
+            <div className="lg:col-span-5 lg:pl-10 space-y-12">
+              <div className="border-t border-charcoal/15 pt-6">
+                <p className="label-mono text-steel">Applications</p>
+                <ul className="mt-5 space-y-3 text-sm leading-relaxed text-steel-dark">
                   {product.applications.map((app) => (
-                    <li key={app} className="flex items-start gap-2.5 text-sm text-ink-muted">
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-electric" />
-                      <span>{app}</span>
+                    <li key={app} className="border-b border-charcoal/8 pb-3">
+                      {app}
                     </li>
                   ))}
                 </ul>
               </div>
 
-              <div className="rounded-3xl bg-navy p-7 text-white shadow-card">
-                <div className="flex items-center gap-2.5 text-electric-300">
-                  <ShieldCheck className="h-5 w-5" />
-                  <h3 className="font-display text-lg font-bold text-white">
-                    Key Benefits
-                  </h3>
-                </div>
-                <ul className="mt-4 space-y-3">
-                  {product.benefits.map((benefit) => (
-                    <li key={benefit} className="flex items-start gap-2.5 text-sm text-slate-200">
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-electric-300" />
-                      <span>{benefit}</span>
+              <div className="border-t border-charcoal/15 pt-6">
+                <p className="label-mono text-steel">Key Advantages</p>
+                <ul className="mt-5 space-y-3 text-sm leading-relaxed text-charcoal/85">
+                  {product.benefits.map((b) => (
+                    <li key={b} className="border-b border-charcoal/8 pb-3">
+                      {b}
                     </li>
                   ))}
                 </ul>
-                <Link
-                  href={`/contact?interest=${encodeURIComponent(product.name)}`}
-                  className="mt-7 flex w-full items-center justify-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-navy transition-colors hover:bg-electric-50"
-                >
-                  Request Official Datasheet & Quote
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Related Products */}
+      {/* Related Systems */}
       {related.length > 0 && (
-        <section className="border-t border-slate-200/80 bg-cloud/60 py-20">
-          <div className="container-wide">
-            <div className="flex items-end justify-between gap-4">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-electric-600">
-                  Explore Further
-                </p>
-                <h2 className="mt-2 font-display text-2xl font-bold text-navy sm:text-3xl">
-                  Related Products
-                </h2>
-              </div>
+        <section className="bg-warm-light border-t border-charcoal/10 py-20 lg:py-28">
+          <div className="container-editorial">
+            <div className="flex items-end justify-between gap-4 border-b border-charcoal/12 pb-6">
+              <p className="label-mono text-steel">Related Systems</p>
               <Link
                 href="/products"
-                className="text-sm font-semibold text-electric-600 hover:text-navy transition-colors"
+                className="editorial-link font-mono text-[11px] uppercase tracking-[0.2em] text-charcoal"
               >
-                All Products →
+                Full Archive
+                <ArrowUpRight className="h-3.5 w-3.5" />
               </Link>
             </div>
-
-            <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
+            <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-3">
               {related.map((item) => (
                 <Link
                   key={item.slug}
                   href={`/products/${item.slug}`}
-                  className="group overflow-hidden rounded-3xl border border-slate-200/85 bg-white shadow-soft transition-all hover:-translate-y-1 hover:shadow-elevated"
+                  className="group block"
                 >
-                  <div className="relative aspect-[4/3] overflow-hidden bg-slate-100">
-                    <Image
+                  <div className="aspect-[4/3] overflow-hidden bg-warm-muted">
+                    <img
                       src={item.image}
                       alt={item.name}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 33vw"
-                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                      loading="lazy"
+                      className="h-full w-full object-cover photo-grade transition-transform duration-700 group-hover:scale-[1.04]"
                     />
                   </div>
-                  <div className="p-6">
-                    <p className="text-[11px] font-semibold uppercase tracking-wider text-electric-600">
-                      {item.category}
-                    </p>
-                    <h3 className="mt-1.5 font-display text-lg font-bold text-navy group-hover:text-electric-600">
-                      {item.name}
-                    </h3>
-                    <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-navy">
-                      View Details
-                      <ArrowUpRight className="h-4 w-4" />
-                    </span>
+                  <div className="mt-4 flex items-baseline justify-between gap-3">
+                    <div>
+                      <p className="label-mono text-steel">{item.category}</p>
+                      <h3 className="mt-1 font-display text-xl font-light text-charcoal">
+                        {item.name}
+                      </h3>
+                    </div>
+                    <ArrowUpRight className="h-4 w-4 text-steel group-hover:text-charcoal" />
                   </div>
                 </Link>
               ))}

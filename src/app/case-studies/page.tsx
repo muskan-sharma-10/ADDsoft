@@ -1,13 +1,13 @@
 import React from "react";
 import { buildMetadata } from "@/lib/seo";
 import { PageHeader } from "@/components/layout/PageHeader";
-import { CaseStudiesSection } from "@/components/home/CaseStudiesSection";
-import { ContactCtaSection } from "@/components/home/ContactCtaSection";
+import { ApplicationsSection } from "@/components/home/ApplicationsSection";
+import { ContactExperienceSection } from "@/components/home/ContactExperienceSection";
 
 export const metadata = buildMetadata({
-  title: "Case Studies",
+  title: "Applications",
   description:
-    "Explore ADDsoft Technologies' reference solution blueprints covering railway CMS kiosks, industrial safety induction systems, and multi-location AT-Signage deployments.",
+    "Product application stories illustrating how ADDsoft Technologies integrates kiosks, LED video walls, AT-Signage, and software across railways, manufacturing, and enterprise.",
   path: "/case-studies",
 });
 
@@ -15,13 +15,13 @@ export default function CaseStudiesPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Case Studies"
-        title="Deployment Blueprints & Project Architecture"
-        description="Structured solution architectures illustrating our end-to-end hardware and software approach. Client-specific names and quantitative metrics are labeled as placeholders pending approved publication."
-        breadcrumbs={[{ label: "Case Studies" }]}
+        eyebrow="Field Applications"
+        title="Integrated architectures across sectors."
+        description="Real product deployment patterns demonstrating how our hardware fabrication, self-service systems, and software operate together."
+        breadcrumbs={[{ label: "Applications" }]}
       />
-      <CaseStudiesSection />
-      <ContactCtaSection />
+      <ApplicationsSection />
+      <ContactExperienceSection />
     </>
   );
 }

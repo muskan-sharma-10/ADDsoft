@@ -1,23 +1,94 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { motion, useInView } from "framer-motion";
+import { motion, useScroll, useTransform, useSpring } from "framer-motion";
 import { cn } from "@/lib/utils";
 
-interface RevealProps {
+/**
+ * Word-by-word masked cinematic headline reveal.
+ */
+export function MaskedTextReveal({
+  text,
+  className,
+  delay = 0,
+  as = "h1",
+}: {
+  text: string;
+  className?: string;
+  delay?: number;
+  as?: "h1" | "h2" | "p";
+}) {
+  const words = text.split(" ");
+  const Tag = as;
+
+  return (
+    <Tag className={cn("leading-[1.03]", className)}>
+      {words.map((word, idx) => (
+        <span key={`${word}-${idx}`} className="inline-block overflow-hidden align-top mr-[0.26em] last:mr-0 pb-[0.06em]">
+          <motion.span
+            className="inline-block"
+            initial={{ y: "110%", opacity: 0.2 }}
+            whileInView={{ y: "0%", opacity: 1 }}
+            viewport={{ once: true, amount: "some" }}
+            transition={{
+              duration: 0.85,
+              delay: delay + idx * 0.045,
+              ease: [0.16, 1, 0.3, 1],
+            }}
+          >
+            {word}
+          </motion.span>
+        </span>
+      ))}
+    </Tag>
+  );
+}
+
+/**
+ * Editorial scroll-triggered clip-path image curtain reveal.
+ */
+export function ClipReveal({
+  children,
+  className,
+  delay = 0,
+}: {
+  children: React.ReactNode;
+  className?: string;
+  delay?: number;
+}) {
+  return (
+    <motion.div
+      initial={{ clipPath: "inset(8% 0% 0% 0%)", opacity: 0 }}
+      whileInView={{ clipPath: "inset(0% 0% 0% 0%)", opacity: 1 }}
+      viewport={{ once: true, amount: "some" }}
+      transition={{ duration: 0.95, delay, ease: [0.16, 1, 0.3, 1] }}
+      className={cn("overflow-hidden", className)}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+/**
+ * Subtle vertical reveal for editorial paragraphs and rows.
+ */
+export function EditorialReveal({
+  children,
+  className,
+  delay = 0,
+  y = 24,
+}: {
   children: React.ReactNode;
   className?: string;
   delay?: number;
   y?: number;
-}
-
-export function Reveal({ children, className, delay = 0, y = 20 }: RevealProps) {
+}) {
   return (
     <motion.div
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: "some" }}
-      transition={{ duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.75, delay, ease: [0.22, 1, 0.36, 1] }}
       className={className}
     >
       {children}
@@ -25,97 +96,68 @@ export function Reveal({ children, className, delay = 0, y = 20 }: RevealProps) 
   );
 }
 
-interface StaggerContainerProps {
-  children: React.ReactNode;
-  className?: string;
-  stagger?: number;
-}
-
-export function StaggerContainer({
-  children,
+/**
+ * Scroll-linked slow parallax image frame (full-bleed or framed storytelling).
+ */
+export function ParallaxImage({
+  src,
+  alt,
   className,
-  stagger = 0.06,
-}: StaggerContainerProps) {
-  return (
-    <motion.div
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount: "some" }}
-      variants={{
-        hidden: {},
-        visible: {
-          transition: {
-            staggerChildren: stagger,
-          },
-        },
-      }}
-      className={className}
-    >
-      {children}
-    </motion.div>
-  );
-}
-
-export function StaggerItem({
-  children,
-  className,
+  imgClassName,
+  strength = 48,
 }: {
-  children: React.ReactNode;
+  src: string;
+  alt: string;
   className?: string;
+  imgClassName?: string;
+  strength?: number;
 }) {
+  const ref = useRef<HTMLDivElement | null>(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "end start"],
+  });
+  const smooth = useSpring(scrollYProgress, { stiffness: 120, damping: 28 });
+  const y = useTransform(smooth, [0, 1], [-strength, strength]);
+  const scale = useTransform(smooth, [0, 0.5, 1], [1.12, 1.07, 1.12]);
+
   return (
-    <motion.div
-      variants={{
-        hidden: { opacity: 0, y: 18 },
-        visible: {
-          opacity: 1,
-          y: 0,
-          transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
-        },
-      }}
-      className={cn(className)}
-    >
-      {children}
-    </motion.div>
+    <div ref={ref} className={cn("relative overflow-hidden bg-charcoal-soft", className)}>
+      <motion.img
+        src={src}
+        alt={alt}
+        style={{ y, scale }}
+        loading="lazy"
+        className={cn(
+          "h-full w-full object-cover will-change-transform",
+          imgClassName
+        )}
+      />
+    </div>
   );
 }
 
-interface AnimatedCounterProps {
-  value: number;
-  suffix?: string;
-  className?: string;
-}
-
-export function AnimatedCounter({ value, suffix = "", className }: AnimatedCounterProps) {
-  const ref = useRef<HTMLSpanElement | null>(null);
-  const inView = useInView(ref, { once: true, amount: "some" });
-  const [display, setDisplay] = useState(0);
+/**
+ * Minimal horizontal scroll-reading hairline progress bar (subtle).
+ */
+export function ScrollHairline() {
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, { stiffness: 200, damping: 32, restDelta: 0.001 });
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    if (!inView) return;
-    let start = 0;
-    const duration = 900;
-    const startTime = performance.now();
-
-    const step = (now: number) => {
-      const elapsed = now - startTime;
-      const progress = Math.min(elapsed / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      const current = Math.round(start + (value - start) * eased);
-      setDisplay(current);
-      if (progress < 1) {
-        requestAnimationFrame(step);
-      }
-    };
-
-    const frame = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(frame);
-  }, [inView, value]);
+    const onScroll = () => setVisible(window.scrollY > 120);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
-    <span ref={ref} className={className}>
-      {display}
-      {suffix}
-    </span>
+    <motion.div
+      style={{ scaleX }}
+      className={cn(
+        "pointer-events-none fixed top-0 left-0 right-0 z-[60] h-[1px] origin-left bg-steel-accent transition-opacity duration-300",
+        visible ? "opacity-80" : "opacity-0"
+      )}
+    />
   );
 }
