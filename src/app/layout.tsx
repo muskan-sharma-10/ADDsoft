@@ -35,6 +35,16 @@ export const metadata: Metadata = {
   },
   description:
     "ADDsoft Technologies Limited engineers self-service kiosks, LED video walls, digital signage, enterprise software, and precision steel enclosures from Cuttack, Odisha across India since 2005.",
+  icons: {
+    icon: [
+      { url: "/icons/favicon-32x32.png?v=addsoft2", type: "image/png", sizes: "32x32" },
+      { url: "/icons/favicon-16x16.png?v=addsoft2", type: "image/png", sizes: "16x16" },
+      { url: "/icons/icon-192.png?v=addsoft2", type: "image/png", sizes: "192x192" },
+      { url: "/icons/favicon-addsoft.ico?v=addsoft2", type: "image/x-icon", sizes: "any" },
+    ],
+    shortcut: [{ url: "/icons/favicon-addsoft.ico?v=addsoft2" }],
+    apple: [{ url: "/icons/apple-touch-icon.png?v=addsoft2", sizes: "180x180", type: "image/png" }],
+  },
 };
 
 export default function RootLayout({
